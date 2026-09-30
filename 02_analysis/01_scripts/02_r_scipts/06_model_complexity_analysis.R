@@ -107,7 +107,7 @@ stan_data <- list(
 
 # compile and fit ---------------------------------------------------------
 
-mod <- cmdstan_model("02_analysis/01_scripts/02_stan_models/06_study_complexity.stan")
+mod <- cmdstan_model("02_analysis/01_scripts/01_stan_models/06_study_complexity.stan")
 
 fit <- mod$sample(
   data            = stan_data,

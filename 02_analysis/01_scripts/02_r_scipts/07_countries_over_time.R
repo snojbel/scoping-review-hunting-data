@@ -11,7 +11,7 @@ options(scipen = 999)
 
 # data prep ---------------------------------------------------------------
 
-df <- read_csv("01_data/02_clean/03_article_data/countries_over_time.csv") |>
+df <- read_csv("01_data/02_clean/01_article_data/countries_over_time.csv") |>
   filter(!is.na(lowest_income))
 
 df$lowest_income <- factor(df$lowest_income, levels = c("Low income", "Lower middle income", "Upper middle income", "High income"), ordered = TRUE)

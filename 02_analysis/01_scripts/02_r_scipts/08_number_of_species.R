@@ -29,7 +29,7 @@ require(ggplot2)
 
 ## ---------------------------
 
-article_data <- read.csv("01_data/02_clean/03_article_data/combined_data.csv") |> 
+article_data <- read.csv("01_data/02_clean/01_article_data/combined_data.csv") |> 
   mutate(nr_species = as.integer(nr_species))
 
 ggplot(data = article_data, aes(x = nr_species)) +
