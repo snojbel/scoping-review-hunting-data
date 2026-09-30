@@ -37,9 +37,9 @@ require(loo)
 
 ## paths -------------------------------------------------------------------
 
-data_path <- "01_data/02_clean/03_article_data/scope_complexity_gdp.csv"
-stan_path <- "02_analysis/01_scripts/02_stan_models/05_study_scope.stan"
-fig_dir <- "02_analysis/03_figures/study_scope"
+data_path <- "01_data/02_clean/01_article_data/scope_complexity_gdp.csv"
+stan_path <- "02_analysis/01_scripts/01_stan_models/05_study_scope.stan"
+fig_dir <- "02_analysis/02_figures/study_scope"
 out_dir <- "01_data/03_output"
 
 # which prior block in the Stan file to use (see Notes above)

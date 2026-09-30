@@ -12,7 +12,7 @@ options(scipen = 999)
 
 # data prep ---------------------------------------------------------------
 
-df <- read_csv("01_data/02_clean/03_article_data/scope_complexity_gdp.csv") |>
+df <- read_csv("01_data/02_clean/01_article_data/scope_complexity_gdp.csv") |>
   filter(bag_estimation == "Y", !is.na(avg_gdp), n_countries >= 1)
 
 table(df$complexity)
@@ -231,7 +231,7 @@ ggplot(ce_gdp, aes(x = gdp_10k, y = mean)) +
   ) +
   theme_minimal()
 
-ggsave("02_analysis/03_figures/complexity_gdp_conditional.pdf",
+ggsave("02_analysis/02_figures/complexity_gdp_conditional.pdf",
        width = 14, height = 10, units = "cm")
 
 
@@ -256,5 +256,5 @@ ggplot(ce_year, aes(x = year_0, y = mean)) +
   ) +
   theme_minimal()
 
-ggsave("02_analysis/03_figures/complexity_year_conditional.pdf",
+ggsave("02_analysis/02_figures/complexity_year_conditional.pdf",
        width = 14, height = 10, units = "cm")
