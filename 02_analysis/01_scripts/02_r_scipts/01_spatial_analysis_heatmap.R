@@ -42,29 +42,18 @@ require(rnaturalearthhires)
 
 # World data set up
 
-#state_data <- ne_states(returnclass = "sf") |> 
-#  filter(admin == "Canada" | admin == "United States of America" 
-#         | admin == "Russia" | admin == "Australia" | admin == "New Zealand")
-
 world_data <- ne_countries(returnclass = "sf") |> 
   filter(continent != "Antarctica")
 
 world_data$region <- world_data$admin
-#state_data$region <- state_data$name
 
-#world_data <- world_data[,colnames(world_data) %in% colnames(state_data)]
-#state_data <- state_data[,colnames(state_data) %in% colnames(world_data)]
-
-#hybrid_data <- rbind(world_data, state_data) |> 
-#  select(geometry, region)
 
 hybrid_data <- st_transform(world_data, "ESRI:54009" )  # For an equal area projection (Mollweide)
-#hybrid_data$region[147] <- "Georgia Country" # Duplicate name
 
 
 # Article data
 
-article_data <- read_csv("01_data/02_clean/03_article_data/combined_data_territory_corrected_and_separated.csv") 
+article_data <- read_csv("01_data/02_clean/01_article_data/combined_data_territory_corrected_and_separated.csv") 
 article_data <- article_data |> 
   mutate(id = 1:nrow(article_data))  # Remember one article will have several entries here, but it does not matter for the sake of this analysis
 
@@ -90,7 +79,7 @@ hybrid_data$articles_stan <- hybrid_data$articles/hybrid_data$pop_est
 
 
 
-pdf("02_analysis/03_figures/heat_map_number_of_articles.pdf", width=10, height=4)
+pdf("02_analysis/02_figures/heat_map_number_of_articles.pdf", width=10, height=4)
 
 hybrid_data |> 
   ggplot(aes(fill = articles_stan)) +
@@ -114,11 +103,10 @@ hybrid_data |>
 
 dev.off()
  
-geom_sf_pattern(data = na_map, pattern = "stripe") +
 
 # Creating map for length of data sets -----------------------------------------
 
-article_data_period <- read.csv("01_data/02_clean/03_article_data/combined_data_length_long.csv")
+article_data_period <- read.csv("01_data/02_clean/01_article_data/combined_data_length_long.csv")
 
 hybrid_data$mean_period <- sapply(unique(hybrid_data$region), function(i) {
   mean(article_data_period$data_length[article_data_period$location_territory == i])
