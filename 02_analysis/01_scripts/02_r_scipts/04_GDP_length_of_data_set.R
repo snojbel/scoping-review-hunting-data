@@ -112,7 +112,7 @@ mcmc_areas(post, pars = c("intercept", "slope_gdp", "slope_nbi","slope_year", "s
 mcmc_trace(post, pars = c("intercept", "slope_gdp", "slope_nbi","slope_year", "sigma", "country_sd"))
 
 # R-hat and effective sample size (ESS)
-fit$summary(variables = c("intercept", "slope_gdp", "slope_nbi","slope_year", "sigma", "country_sd"))[c(1, 8:10)]
+fit$summary(variables = c("intercept", "slope_gdp", "slope_nbi", "slope_year", "sigma", "country_sd"))[c(1, 8:10)]
 
 # Pareto-K
 loo_gdp <- loo(fit$draws(format = "array", variables = "log_lik"))
@@ -265,7 +265,7 @@ post_values <- data.frame(prior = rep(prior_names, each = 8000),
                           slope_nbi = 0,
                           slope_year = 0)
 
-m <- cmdstan_model(stan_file = "02_analysis/01_scripts/02_stan_models/04_04_test_gdp_length_data_set.stan")
+m <- cmdstan_model(stan_file = "02_analysis/01_scripts/01_stan_models/04__gdp_length_data_set.stan")
 
 start <- 1
 
@@ -358,5 +358,9 @@ ggplot(data = post_values) +
 
 dev.off()
 
+
+
+
+# Plotting results -------------------------------------------------------------
 
 
