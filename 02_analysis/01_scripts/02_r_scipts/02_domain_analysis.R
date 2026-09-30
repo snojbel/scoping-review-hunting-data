@@ -4,7 +4,7 @@
 ##
 ## Purpose of script:
 ##
-## Author: Izabel Eriksson Reuterborg
+## Author: Izabel Eriksson Reuterborg and Doortje Theunissen
 ##
 ## Date Created: 2026-01-27
 ##
@@ -31,7 +31,7 @@ require(viridis)
 
 ## ---------------------------
 
-article_data <- read_csv("01_data/02_clean/03_article_data/combined_data.csv")
+article_data <- read_csv("01_data/02_clean/01_article_data/combined_data.csv")
 
 article_data <- separate_longer_delim(article_data, cols = domain, delim = ", ")
 unique(article_data$domain)
@@ -74,7 +74,7 @@ dat.circles <- circleLayoutVertices(packing, npoints = 50)
 data$domain_name <- gsub(pattern = " ", replacement = " \n ", x = data$domain, perl = T)
 data$text_size <- data$value/10
  
-pdf("02_analysis/03_figures/domain_prevalence.pdf")
+pdf("02_analysis/02_figures/domain_prevalence.pdf")
 
 ggplot() +
   geom_polygon(data = dat.circles, aes(x, y, group = id, fill = id), colour = "black", alpha = 0.6) +
