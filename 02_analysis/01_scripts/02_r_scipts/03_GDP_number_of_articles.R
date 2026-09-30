@@ -122,12 +122,11 @@ fit <- m$sample(
   chains = 4,
   parallel_chains = 4)
 
-
+post <- fit$draws(format = "df")
 
 # Visual diagnostics, R-hat and Pareto-K-----------------------------------------------
 
 # Visual differentiation of chains
-post <- fit$draws(format = "df")
 mcmc_trace(post, pars = c("intercept", "slope_gdp", "slope_nbi"))
 
 # R-hat and effective sample size (ESS)
