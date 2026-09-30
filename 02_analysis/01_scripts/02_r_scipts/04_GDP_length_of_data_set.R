@@ -33,10 +33,10 @@ require(gridExtra)
 require(extrafont)
 
 
-## Load Data ---------------------------
+# Load Data ---------------------------
 
 
-gdp_article_data <- read.csv("01_data/02_clean/03_article_data/country_offset.csv")
+gdp_article_data <- read.csv("01_data/02_clean/01_article_data/country_offset.csv")
 
 gdp_article_data <- gdp_article_data |> 
   mutate(pop_stan = (pop_est_mean-mean(pop_est_mean))/sd(pop_est_mean))
@@ -78,7 +78,7 @@ ggplot(data = d.prior, aes(x = slope)) +
 
 # Run model --------------------------------------------------------------------
 
-m <- cmdstan_model(stan_file = "02_analysis/01_scripts/02_stan_models/04_04_test_gdp_length_data_set.stan")
+m <- cmdstan_model(stan_file = "02_analysis/01_scripts/01_stan_models/04_gdp_length_data_set.stan")
 
 stan_data <- list(N_a = nrow(gdp_article_data),
                   N_c = length(country_list),
@@ -104,10 +104,11 @@ fit <- m$sample(
   parallel_chains = 4,
   adapt_delta = 0.99)
 
+post <- fit$draws(format = "df")
+
 # Visual diagnostics, R-hat and Pareto-K-----------------------------------------------
 
 # Chains and estimates
-post <- fit$draws(format = "df")
 mcmc_areas(post, pars = c("intercept", "slope_gdp", "slope_nbi","slope_year", "sigma", "country_sd"))
 mcmc_trace(post, pars = c("intercept", "slope_gdp", "slope_nbi","slope_year", "sigma", "country_sd"))
 
@@ -133,7 +134,7 @@ fit$summary(variables = c("slope_gdp", "slope_nbi", "slope_year", "country_sd"),
 # Compare prior to posterior ---------------------------------------------------
 
 
-pdf("02_analysis/03_figures/prior_posterior_gdp_length_of_data.pdf")
+pdf("02_analysis/02_figures/prior_posterior_gdp_length_of_data.pdf")
 
 ggplot(data = d.prior, aes(x = slope, color = "black")) +
   geom_density(linetype = "dashed", color = "grey")+
@@ -145,7 +146,7 @@ ggplot(data = d.prior, aes(x = slope, color = "black")) +
 
 dev.off()
 
-pdf("02_analysis/03_figures/prior_posterior_nbi_length_of_data.pdf")
+pdf("02_analysis/02_figures/prior_posterior_nbi_length_of_data.pdf")
 
 ggplot(data = d.prior, aes(x = slope, color = "black")) +
   geom_density(linetype = "dashed", color = "grey")+
@@ -158,7 +159,7 @@ ggplot(data = d.prior, aes(x = slope, color = "black")) +
 dev.off()
 
 
-pdf("02_analysis/03_figures/prior_posterior_year_length_of_data.pdf")
+pdf("02_analysis/02_figures/prior_posterior_year_length_of_data.pdf")
 
 ggplot(data = d.prior, aes(x = slope, color = "black")) +
   geom_density(linetype = "dashed", color = "grey")+
@@ -177,7 +178,7 @@ summary_data <- data.frame(mean = post$mean_p,
                            sd = post$sd_p)
 label <- data.frame(NULL)
 
-pdf("02_analysis/03_figures/p_mean_length_of_data.pdf")
+pdf("02_analysis/02_figures/p_mean_length_of_data.pdf")
 
 ggplot(data = summary_data, aes(x= mean)) +
   geom_histogram(color="black", fill="grey", alpha = 0.8, bins = 50) +
@@ -191,7 +192,7 @@ ggplot(data = summary_data, aes(x= mean)) +
 
 dev.off()
 
-pdf("02_analysis/03_figures/p_sd_length_of_data.pdf")
+pdf("02_analysis/02_figures/p_sd_length_of_data.pdf")
 
 ggplot(data = summary_data, aes(x= sd)) +
   geom_histogram(color="black", fill="grey", alpha = 0.8, bins = 40) +
@@ -243,7 +244,7 @@ mean(p_values)
 
 p_data <- data.frame(p_values = p_values)
 
-pdf("02_analysis/03_figures/p_pointwise_length_of_data.pdf")
+pdf("02_analysis/02_figures/p_pointwise_length_of_data.pdf")
 
 ggplot(data = p_data, aes(x= p_values)) +
   geom_histogram(color="black", fill="grey", breaks = seq(0,1,by=0.1)) +
@@ -318,7 +319,7 @@ year_mean <- post_values |>
   summarise(mean = mean(slope_year)) |> 
   as.numeric()
 
-pdf("02_analysis/03_figures/prior_sensitivity_gdp_length.pdf")
+pdf("02_analysis/02_figures/prior_sensitivity_gdp_length.pdf")
 
 ggplot(data = post_values) +
   geom_density(alpha = 0.3, aes(x = slope_gdp, fill = prior)) +
@@ -332,7 +333,7 @@ ggplot(data = post_values) +
 dev.off()
 
 
-pdf("02_analysis/03_figures/prior_sensitivity_nbi_length.pdf")
+pdf("02_analysis/02_figures/prior_sensitivity_nbi_length.pdf")
 
 ggplot(data = post_values) +
   geom_density(alpha = 0.3, aes(x = slope_nbi, fill = prior)) +
@@ -345,7 +346,7 @@ ggplot(data = post_values) +
 
 dev.off()
 
-pdf("02_analysis/03_figures/prior_sensitivity_year_length.pdf")
+pdf("02_analysis/02_figures/prior_sensitivity_year_length.pdf")
 
 ggplot(data = post_values) +
   geom_density(alpha = 0.3, aes(x = slope_year, fill = prior)) +
@@ -363,4 +364,78 @@ dev.off()
 
 # Plotting results -------------------------------------------------------------
 
+
+
+range(gdp_article_data$gdp_stan)                             # To determine range to predict on
+post_gdp <- seq(-2.51, 2.1, length.out = 50)
+country_offset_mean <- mean(unlist(fit$summary(variables = "z_country")[,2]))
+post_mu <- sapply(post_gdp, function(i) exp(post$intercept + 
+                                              post$slope_gdp*i + 
+                                              post$slope_nbi*mean(gdp_article_data$nbi_stan) + 
+                                              post$slope_year*mean(gdp_article_data$year-min(gdp_article_data$year)+1) +
+                                              country_offset_mean))
+post_mean_mu <- apply(post_mu, 2, mean)
+post_CI_mu <- apply(post_mu, 2, quantile, probs = c(0.055, 0.945))
+
+post_length_data <-  fit$draws(format = "df", variables = c("length_pred"))[c(1:nrow(gdp_article_data))]
+post_mean_length_data <- apply(post_length_data, 2, mean)
+post_CI_length_data <- apply(post_length_data, 2, quantile, probs = c(0.055, 0.945))
+
+
+d <- data.frame(post_gdp = post_gdp,
+                post_mean_mu = post_mean_mu,
+                post_mean_CI_low = post_CI_mu[1, ],
+                post_mean_CI_high = post_CI_mu[2,])
+
+mean <- mean(gdp_article_data$avg_gdp)
+sd <- sd(gdp_article_data$avg_gdp)
+
+
+pdf("02_analysis/02_figures/length_of_data_set_gdp.pdf")
+
+ggplot(data = d, aes(x = sd*post_gdp+mean, y = post_mean_mu))+
+  geom_line(color = "palevioletred") +
+  geom_ribbon(aes(ymin= post_mean_CI_low, ymax = post_mean_CI_high),
+              fill = "palevioletred", alpha = 0.6) + 
+  geom_rug(data = gdp_article_data, aes(x = avg_gdp, y = mean_length), sides = "b") +
+  ylim(c(0, 20)) +
+  xlab("GDP per capita") + ylab("Dataset length (Years)") +
+  theme_minimal() +
+  theme(text = element_text(size = 14, family = "serif"))
+
+
+dev.off()
+
+
+range(gdp_article_data$nbi_stan)
+post_nbi <- seq(-3.1, 2.5, length.out = 50)
+post_mu <- sapply(post_nbi, function(i) exp(post$intercept + 
+                                              post$slope_gdp*mean(gdp_article_data$gdp_stan) + 
+                                              post$slope_nbi*i + 
+                                              post$slope_year*mean(gdp_article_data$year-min(gdp_article_data$year)+1) +
+                                              country_offset_mean))
+post_mean_mu <- apply(post_mu, 2, mean)
+post_CI_mu <- apply(post_mu, 2, quantile, probs = c(0.055, 0.945))
+
+mean <- mean(gdp_article_data$avg_bio)
+sd <- sd(gdp_article_data$avg_bio)
+d <- data.frame(post_nbi = post_nbi,
+                post_mean_mu = post_mean_mu,
+                post_mean_CI_low = post_CI_mu[1, ],
+                post_mean_CI_high = post_CI_mu[2,])
+
+pdf("02_analysis/02_figures/length_of_data_set_nbi.pdf")
+
+ggplot(data = d, aes(x = sd*post_nbi+mean, y = post_mean_mu))+
+  geom_line(color = "palevioletred") +
+  geom_ribbon(aes(ymin= post_mean_CI_low, ymax = post_mean_CI_high),
+              fill = "palevioletred", alpha = 0.6) + 
+  geom_rug(data = gdp_article_data, aes(x = avg_bio, y = mean_length), sides = "b") +
+  ylim(c(0, 30)) +
+  xlab("Biodiversity Score") + ylab("Dataset length (Years)") +
+  theme_minimal() +
+  theme(text =element_text(size = 14, family = "serif"))
+
+
+dev.off()
 
