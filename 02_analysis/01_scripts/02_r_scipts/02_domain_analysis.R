@@ -60,10 +60,11 @@ data$value <- sapply(unique(data$domain), function(i){
 data$hunt_topic <- c(0, 0, 0, 0, 1, NA, 0, 1, 1, 1, 1, 0)
 hunt_papers <- sum(data$value[data$hunt_topic=="1"], na.rm = T)
 non_hunt_papers <- sum(data$value[data$hunt_topic=="0"], na.rm = T)
+total <- sum(data$value)
 
-non_hunt_papers/(hunt_papers+non_hunt_papers)
+non_hunt_papers/total
 
-hunt_papers/(hunt_papers+non_hunt_papers)
+hunt_papers/total
 
 
 packing <- circleProgressiveLayout(data$value, sizetype = "area")
