@@ -59,9 +59,10 @@ d.prior <- data.frame(slope_gdp_p = slope_gdp_p)
 
 
 
-# Poisson ----------------------------------------------------------------------
+# Binomial ----------------------------------------------------------------------
 
 stan_data <- list(N_a = nrow(nr_articles_data), 
+                  N = 479,                      # the number of articles included in the summed data set
                   Nr_articles = nr_articles_data$nr_articles,
                   GDP = nr_articles_data$gdp_stan,
                   NBI = nr_articles_data$nbi_stan,
@@ -93,15 +94,16 @@ fit$summary(variables = c("intercept", "slope_gdp", "slope_nbi"))[c(1, 8:10)]
 
 # Pareto K
 log_lik <- fit$draws(format = "array", variables = "log_lik")
-loo_pois <- loo(log_lik)
-loo_pois
+loo_binom <- loo(log_lik)
+loo_binom
 
 
 
-# Negative binomial ----------------------------------------------------------
+# Beta binomial ----------------------------------------------------------
 
 
 stan_data <- list(N_a = nrow(nr_articles_data), 
+                  N = 479,
                   Nr_articles = nr_articles_data$nr_articles,
                   GDP = nr_articles_data$gdp_stan,
                   NBI = nr_articles_data$nbi_stan,
@@ -130,25 +132,28 @@ post <- fit$draws(format = "df")
 mcmc_trace(post, pars = c("intercept", "slope_gdp", "slope_nbi"))
 
 # R-hat and effective sample size (ESS)
-fit$summary(variables = c("intercept", "slope_gdp", "slope_nbi", "beta_0"))[c(1, 8:10)]
+fit$summary(variables = c("intercept", "slope_gdp", "slope_nbi", "beta"))[c(1, 8:10)]
 
 # Pareto-K
 log_lik <- fit$draws(format = "array", variables = "log_lik")
-loo_neg <- loo(log_lik)
-loo_neg
+loo_beta <- loo(log_lik)
+loo_beta
 
 # Pareto Smoothed Importance Sampling Leave-One-Out Cross-Validation of Poisson and Negative-binomial ------
 
-loo_compare(loo_pois, loo_neg)
+loo_compare(loo_binom, loo_beta)
 
 
 # Results ----------------------------------------------------------------------
 
 # Means:
-fit$summary(variables = c("slope_gdp", "slope_nbi"))[,1:2]
+means <- fit$summary(variables = c("slope_gdp", "slope_nbi"))[,1:2]
+odds_ratio <- 1/(1+exp(-means[2]))/(1-(1/(1+exp(-means[2]))))
+
 # 90% credible intervals:
-fit$summary(variables = c("slope_gdp", "slope_nbi"),
+cred <- fit$summary(variables = c("slope_gdp", "slope_nbi"),
             quantiles = ~ quantile(., probs = c(0.05, 0.95)))
+odds_ratio_cred <- 1/(1+exp(-cred[2:3]))/(1-(1/(1+exp(-cred[2:3]))))
 
 
 # Compare prior to posterior ---------------------------------------------------
@@ -258,6 +263,7 @@ start <- 1
 
 for(i in 1:length(prior_sd)){
   stan_data <- list(N_a = nrow(nr_articles_data), 
+                    N = 479,
                     Nr_articles = nr_articles_data$nr_articles,
                     GDP = nr_articles_data$gdp_stan,
                     NBI = nr_articles_data$nbi_stan,
@@ -325,6 +331,7 @@ dev.off()
 
 
 stan_data <- list(N_a = nrow(nr_articles_data), 
+                  N = 479,
                   Nr_articles = nr_articles_data$nr_articles,
                   GDP = nr_articles_data$gdp_stan,
                   NBI = nr_articles_data$nbi_stan,
@@ -350,10 +357,10 @@ fit <- m$sample(
 post <- fit$draws(format = "df")
 
 range(nr_articles_data$gdp_stan)                    # To determine range for which we want to predict over                      
-post_gdp <- seq(-1, 3.7, length.out = 50)                 
-post_lambda <- sapply(post_gdp, function(i) (exp(post$intercept + post$slope_gdp*i + post$slope_nbi*mean(nr_articles_data$nbi_stan))))
-post_mean_lambda <- apply(post_lambda, 2, mean)
-post_CI_lambda <- apply(post_lambda, 2, quantile, probs = c(0.05, 0.950))
+post_gdp <- seq(-1, 3.8, length.out = 50)                 
+post_lambda <- sapply(post_gdp, function(i) (1/(1 + exp(-(post$intercept + post$slope_gdp*i + post$slope_nbi*mean(nr_articles_data$nbi_stan))))))
+post_mean_lambda <- apply(post_lambda*479, 2, mean)
+post_CI_lambda <- apply(post_lambda*479, 2, quantile, probs = c(0.05, 0.950))
 
 
 mean <- mean(nr_articles_data$gdp)
@@ -372,7 +379,7 @@ ggplot(data = d, aes(x = (sd*(post_gdp)+mean), y = post_mean_lambda)) +
   geom_ribbon(aes(ymin= post_mean_CI_low, ymax = post_mean_CI_high),
               fill = "palevioletred", alpha = 0.6) + 
   xlab("GDP per capita") + ylab("Number of Articles") +
-
+  ylim(0, 100)+
   theme_minimal() +
   theme(text = element_text(size = 14, family = "serif")) 
 
@@ -384,9 +391,9 @@ mean <- mean(nr_articles_data$nbi)
 sd <- sd(nr_articles_data$nbi)
 
 post_nbi <- seq(-2.85, 2.85, length.out = 50)                 
-post_lambda <- sapply(post_nbi, function(i) (exp(post$intercept + post$slope_gdp*mean(nr_articles_data$gdp_stan) + post$slope_nbi*i)))
-post_mean_lambda <- apply(post_lambda, 2, mean)
-post_CI_lambda <- apply(post_lambda, 2, quantile, probs = c(0.05, 0.950))
+post_lambda <- sapply(post_nbi, function(i) (1/(1+exp(-(post$intercept + post$slope_gdp*mean(nr_articles_data$gdp_stan) + post$slope_nbi*i)))))
+post_mean_lambda <- apply(post_lambda*479, 2, mean)
+post_CI_lambda <- apply(post_lambda*479, 2, quantile, probs = c(0.05, 0.950))
 
 
 
@@ -401,7 +408,7 @@ pdf("02_analysis/02_figures/nbi_number_of_articles_neg_bin.pdf")
 ggplot(data = d, aes(x = (sd*(post_nbi)+mean), y = post_mean_lambda)) +
   geom_line(color = "palevioletred") +
   geom_rug(data = nr_articles_data, aes(x = nbi, y = nr_articles), sides = "b") +
-  ylim(c(0, 20))+
+  ylim(c(0, 30))+
   geom_ribbon(aes(ymin= post_mean_CI_low, ymax = post_mean_CI_high),
               fill = "palevioletred", alpha = 0.6) + 
   xlab("Biodiversity score") + ylab("Number of Articles") +

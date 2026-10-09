@@ -3,6 +3,7 @@
 
 data {
   int<lower=0> N_a;// Number of countries with articles
+  int<lower=0> N; // Maximum number of articles (all articles included in the analysis)
   array[N_a] int Nr_articles; // Number of articles in country
   vector[N_a] GDP; // GDP
   vector[N_a] NBI;
@@ -19,15 +20,17 @@ parameters {
   real intercept;
   real slope_gdp;
   real slope_nbi;
-  real <lower=0> beta_0;
+  real <lower=0> beta;
 }
 
 transformed parameters{
   vector[N_a] lambda;
   // Log-Linear model Without population offset
   for(i in 1:N_a){
-    lambda[i] = exp(intercept + slope_gdp*GDP[i] + slope_nbi*NBI[i]);  // + log(pop_est[i])
+    lambda[i] = inv_logit(intercept + slope_gdp*GDP[i] + slope_nbi*NBI[i]);
     }
+  
+ 
 }
   
 model {
@@ -36,9 +39,9 @@ model {
   intercept ~ normal(prior_mean_i, prior_sd_i);
   slope_gdp ~ normal(prior_mean_s , prior_sd_s);
   slope_nbi ~ normal(prior_mean_s, prior_sd_s);
-  beta_0  ~ exponential(prior_sd_sd);
+  beta  ~ exponential(prior_sd_sd);
 
-  Nr_articles ~ neg_binomial_2(lambda, beta_0);
+  Nr_articles ~ beta_binomial(N, lambda*beta, (1-lambda)*beta);
 }
 
 
@@ -49,7 +52,7 @@ generated quantities {
   real mean_p;
   real sd_p;
   {
-    nr_articles_predict = neg_binomial_2_rng(lambda, beta_0);
+    nr_articles_predict = beta_binomial_rng(N, lambda*beta, beta);
     mean_gt = mean(nr_articles_predict) > mean(Nr_articles);
     sd_gt = sd(nr_articles_predict) > sd(Nr_articles);
     mean_p = mean(nr_articles_predict);
@@ -59,7 +62,7 @@ generated quantities {
   vector[N_a] log_lik;
   for (n in 1:N_a) {
     // Calculate log density for each observation
-    log_lik[n] = neg_binomial_2_lpmf(Nr_articles[n] | lambda[n], beta_0);
+    log_lik[n] = beta_binomial_lpmf(Nr_articles[n] | N, lambda[n]*beta, (1-lambda[n])*beta);
   }
 }
 

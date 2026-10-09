@@ -2,6 +2,7 @@
 
 data {
   int<lower=0> N_a;// Number of countries with articles
+  int<lower=0> N; // Maximum number of articles possible
   array[N_a] int Nr_articles; // Number of articles in country
   vector[N_a] GDP; // GDP
   vector[N_a] NBI;
@@ -20,7 +21,7 @@ transformed parameters{
   vector[N_a] lambda;
   // Log-Linear model With population offset
   for(i in 1:N_a){
-    lambda[i] = exp(intercept + slope_gdp*GDP[i] + slope_nbi*NBI[i]);  //+ log(pop_est[i])
+    lambda[i] = inv_logit(intercept + slope_gdp*GDP[i] + slope_nbi*NBI[i]);  //+ log(pop_est[i])
     }
 }
   
@@ -30,7 +31,7 @@ model {
   slope_gdp ~ normal(prior_mean , prior_sd);
   slope_nbi ~ normal(prior_mean , prior_sd);
 
-  Nr_articles ~ poisson(lambda);
+  Nr_articles ~ binomial(N, lambda);
 }
 
 
@@ -41,7 +42,7 @@ generated quantities {
   real mean_p;
   real sd_p;
   {
-    nr_articles_predict = poisson_rng(lambda);;
+    nr_articles_predict = binomial_rng(N, lambda);;
     mean_gt = mean(nr_articles_predict) > mean(Nr_articles);
     sd_gt = sd(nr_articles_predict) > sd(Nr_articles);
     mean_p = mean(nr_articles_predict);
@@ -51,7 +52,7 @@ generated quantities {
   vector[N_a] log_lik;
   for (n in 1:N_a) {
     // Calculate log density for each observation
-    log_lik[n] = poisson_lpmf(Nr_articles[n] | lambda[n]);
+    log_lik[n] = binomial_lpmf(Nr_articles[n] | N, lambda[n]);
   }
 }
 
