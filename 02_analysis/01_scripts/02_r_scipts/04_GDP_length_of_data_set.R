@@ -67,12 +67,21 @@ prior_mean <-  0
 prior_sd <-  1.5
 prior_sd_sd <-  1
 
-slope <- rnorm(8000, prior_mean, prior_sd)
+intercept <- rnorm(1000, 2.5, prior_sd)
+slope_1 <- rnorm(1000, prior_mean, prior_sd)
+slope_2 <- rnorm(1000, prior_mean, prior_sd)
+slope_3 <- rnorm(1000, prior_mean, prior_sd)
 
-d.prior <- data.frame(slope = slope)
+indep_var <- (seq(-3, 3, length.out = 40))
 
-ggplot(data = d.prior, aes(x = slope)) +
-  geom_density()
+prior_art = sapply(1:1000, function(i) exp(intercept[i] + slope_1[i]*indep_var + slope_2[i]*indep_var + slope_3[i]*indep_var))
+
+color <- rgb(1, 0.5, 0.5, alpha = 0.1)
+
+plot(NULL, xlim = c(-3, 3), ylim = c(0, 300))
+for(i in 1:1000) lines(x = seq(from = -3, to = 3, length.out = 40), y = prior_art[,i], col = color)
+
+
 
 
 
@@ -83,7 +92,7 @@ m <- cmdstan_model(stan_file = "02_analysis/01_scripts/01_stan_models/04_gdp_len
 stan_data <- list(N_a = nrow(gdp_article_data),
                   N_c = length(country_list),
                   N_cl = length(country_vector),
-                  length_data = gdp_article_data$mean_length,
+                  length_data = log(gdp_article_data$mean_length),
                   GDP = gdp_article_data$gdp_stan,
                   NBI = gdp_article_data$nbi_stan,
                   year = gdp_article_data$year-min(gdp_article_data$year)+1,
@@ -93,6 +102,7 @@ stan_data <- list(N_a = nrow(gdp_article_data),
                   country_end = country_vector_indexer$end,
                   prior_mean = 0,
                   prior_sd = 1.5,
+                  prior_sd_int = 2.5,
                   prior_sd_sd = 1)
 
 
@@ -124,6 +134,7 @@ loo_gdp
 
 # Means:
 fit$summary(variables = c("slope_gdp", "slope_nbi","slope_year", "country_sd"))[,1:2]
+exp(fit$summary(variables = c("slope_gdp", "slope_nbi","slope_year", "country_sd"))[,2])
 # 90% credible intervals:
 fit$summary(variables = c("slope_gdp", "slope_nbi", "slope_year", "country_sd"),
             quantiles = ~ quantile(., probs = c(0.05, 0.95)))
@@ -266,7 +277,7 @@ post_values <- data.frame(prior = rep(prior_names, each = 8000),
                           slope_nbi = 0,
                           slope_year = 0)
 
-m <- cmdstan_model(stan_file = "02_analysis/01_scripts/01_stan_models/04__gdp_length_data_set.stan")
+m <- cmdstan_model(stan_file = "02_analysis/01_scripts/01_stan_models/04_gdp_length_data_set.stan")
 
 start <- 1
 
@@ -274,7 +285,7 @@ for(i in 1:length(prior_sd)){
   stan_data <- list(N_a = nrow(gdp_article_data),
                     N_c = length(country_list),
                     N_cl = length(country_vector),
-                    length_data = gdp_article_data$mean_length,
+                    length_data = log(gdp_article_data$mean_length),
                     GDP = gdp_article_data$gdp_stan,
                     NBI = gdp_article_data$nbi_stan,
                     year = gdp_article_data$year-min(gdp_article_data$year)+1,
@@ -284,6 +295,7 @@ for(i in 1:length(prior_sd)){
                     country_end = country_vector_indexer$end,
                     prior_mean = 0,
                     prior_sd = prior_sd[i],
+                    prior_sd_int = prior_sd[i],
                     prior_sd_sd = prior_sd_sd[i])
   
   
@@ -351,7 +363,7 @@ pdf("02_analysis/02_figures/prior_sensitivity_year_length.pdf")
 ggplot(data = post_values) +
   geom_density(alpha = 0.3, aes(x = slope_year, fill = prior)) +
   geom_vline(xintercept = year_mean, linetype = "dashed") + 
-  xlab(expression(beta[2])) + ylab("Density") +
+  xlab(expression(beta[3])) + ylab("Density") +
   guides(fill=guide_legend(title=" ")) +
   theme_minimal() +
   theme(legend.position = "bottom",

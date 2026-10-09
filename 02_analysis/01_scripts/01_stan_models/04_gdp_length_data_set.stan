@@ -14,6 +14,7 @@ data {
   array[N_a] int<lower=1> country_start;  // start position in country_association for obs N_a
   array[N_a] int<lower=1> country_end;    // start position in country_association for obs N_a
   real prior_mean;
+  real prior_sd_int;
   real prior_sd;
   real prior_sd_sd;
 }
@@ -49,7 +50,7 @@ transformed parameters{
 model {
   
   // Priors
-  intercept ~ normal(prior_mean, prior_sd);
+  intercept ~ normal(prior_mean, prior_sd_int);
   slope_gdp ~ normal(prior_mean , prior_sd);
   slope_nbi ~ normal(prior_mean, prior_sd); 
   slope_year ~ normal(prior_mean, prior_sd);
@@ -58,7 +59,7 @@ model {
   country_sd ~ exponential(prior_sd_sd);
   
   // Model
-  length_data ~ lognormal(mu, sigma);
+  length_data ~ normal(mu, sigma);
 }
 
 generated quantities {
@@ -68,7 +69,7 @@ generated quantities {
   real mean_p;
   real sd_p;
   {
-    length_pred = lognormal_rng(mu, sigma);
+    length_pred = exp(normal_rng(mu, sigma));
     mean_gt = mean(length_pred) > mean(length_data);
     sd_gt = sd(length_pred) > sd(length_data);
     mean_p = mean(length_pred);
@@ -79,7 +80,7 @@ generated quantities {
   vector[N_a] log_lik;
   for (n in 1:N_a) {
     // Calculate log density for each observation
-    log_lik[n] = lognormal_lpdf(length_data[n] | mu[n], sigma);
+    log_lik[n] = normal_lpdf(length_data[n] | mu[n], sigma);
   }
 }
 
