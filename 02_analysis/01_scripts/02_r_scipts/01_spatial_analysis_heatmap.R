@@ -82,13 +82,13 @@ hybrid_data$articles_stan <- hybrid_data$articles/hybrid_data$pop_est
 pdf("02_analysis/02_figures/heat_map_number_of_articles.pdf", width=10, height=4)
 
 hybrid_data |> 
-  ggplot(aes(fill = articles_stan)) +
+  ggplot(aes(fill = articles)) +
   scale_fill_viridis_c(name = "Per capita number \nof articles",
                        option = "mako",
                        trans = "log10",
                        direction = -1,
-                       breaks = c(1e-05, 1e-07, 1e-09),
-                       labels = c("1e-05", "1e-07", "1e-09"),
+                       breaks = c(1, 10, 50, 100),
+                       labels = c("1", "10", "50", "100"),
                        na.value = "white") +
   scale_pattern_manual(guide = "none",
                        values = c(Yes = "none", No = "stripe"))+
