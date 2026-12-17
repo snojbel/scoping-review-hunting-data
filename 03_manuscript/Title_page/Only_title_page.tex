@@ -1,0 +1,60 @@
+\documentclass[fleqn]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage[most]{tcolorbox}
+\usepackage{natbib} % For references
+\usepackage{authblk} % For setting multiple authors and author affilations
+\usepackage[includehead]{geometry}   % Used so we can change the margin size
+\usepackage{wrapfig}  % To "easily" wrap figures
+\usepackage[table]{xcolor} % Change colors on tables
+\usepackage{caption}
+\usepackage{subcaption}   % For caption below subfigures
+\geometry{margin=2 cm}
+\usepackage{fancyhdr} % For headers and footers
+\pagestyle{fancy}
+\usepackage{tikz} % for flow diagrams
+\usepackage{newfloat}
+%\usepackage[colorlinks=False]{hyperref}
+\DeclareFloatingEnvironment{boxes} %\box and \Box is taken
+\renewcommand{\boxesname}{Box}     %but I want it called `Box`
+%\newcommand{\boxref}[1]{\hyperref[{#1}]{Box~\ref*{#1}}}
+\usetikzlibrary{shapes.geometric, arrows}
+\usetikzlibrary{fit}
+\usetikzlibrary{positioning}
+\usetikzlibrary{calc}
+\usepackage{lineno}
+%define flow chart things:
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, fill=black!10]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+\tikzstyle{dotted_arrow} = [dashed, ->, >=stealth]
+\tikzstyle{titlebox} = [rectangle, rounded corners, minimum width = 1 cm, minimum height = 2 cm, fill = magenta!30]
+
+\bibliographystyle{myamnatnat}
+
+\newtcolorbox[
+  auto counter%,
+  %number within=section
+]{mybox}[2][]{%
+  fonttitle=\bfseries,
+  sharp corners = all, 
+  title={Box~\thetcbcounter},
+  label=#2,
+  #1
+}
+\title{Hunting data across space and time: A scoping review of research using hunter-gathered data and their applications}
+\author[a, b, 1]{Izabel Eriksson}
+\author[a, 1]{Doortje Theunissen}
+\author[a, b]{Göran Bergqvist}
+\author[a, *]{Tom Lindström}
+\affil[a]{Department of Physics, Chemistry, and Biology, Division of Theoretical Biology, Linköping University, Linköping, Sweden}
+\affil[b]{Swedish Association of Hunting \& Wildlife Management, Sweden}
+\affil[*]{Corresponding author. Email address: tom.lindstrom@liu.se}
+\affil[1]{Izabel Eriksson and Doortje Theunissen contributed equally to this work.}
+
+\date{September 2026}
+
+
+\begin{document}
+\maketitle
+
+\end{document}

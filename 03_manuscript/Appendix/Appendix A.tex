@@ -1,0 +1,495 @@
+\documentclass[fleqn]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{subcaption} % Allows usage of subfigures
+\usepackage{float}  % To fix positions of some stupid stuff
+\usepackage[most]{tcolorbox}
+\usepackage[table]{xcolor}
+\usepackage{natbib}
+\usepackage{url}
+\usepackage[includehead]{geometry}   % Used so we can change the margin size
+\usepackage{wrapfig}  % To easily wrap figures
+\geometry{margin=2 cm}
+\usepackage{fancyhdr} % For headers and footers
+\pagestyle{fancy}
+\usepackage{array}
+
+\bibliographystyle{myamnatnat}
+
+\title{Appendix A}
+\author{Izabel Eriksson}
+\author{Doortje Theunissen}
+\date{October 2024}
+
+
+\begin{document}
+
+\section{Literature search and data extraction}
+
+This section gives the search terms of the literature search (Table~\ref{tab:search}), definitions of the data extraction fields in Box~1 of the main text (Table~\ref{tab:fields}), and descriptions of the categories for the main purpose or topic of the articles (Table~\ref{tab:purpose}).
+
+\subsection{Literature search}
+\label{sec:app_search}
+The literature search was run on 29 September 2025 in the web interfaces of Scopus and the Web of Science Core Collection, without limits on publication year, document type, or language (Table~\ref{tab:search}). The words in each search term were matched separately rather than as exact phrases. All records were exported, and records without journal or author information, records not in English, and book chapters, letters, and errata were removed afterwards in R (code repository).
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Literature searches, run on 29 September 2025. Web of Science: Core Collection.}
+  \label{tab:search}
+  \begin{tabular}{lllr}
+    \hline
+    Database & Search field & Search terms & Records \\
+    \hline
+    Scopus & TITLE-ABS-KEY & \texttt{hunting bag OR harvest bag} & 2242 \\
+    Scopus & TITLE-ABS-KEY & \texttt{harvest AND hunting AND data} & 840 \\
+    Web of Science & Topic & \texttt{hunting bag OR harvest bag} & 2957 \\
+    Web of Science & Topic & \texttt{harvest AND hunting AND data} & 982 \\
+    \hline
+    Total & & & 7021 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Data extraction fields}
+\label{sec:app_fields}
+
+
+Table~\ref{tab:fields} defines the fields in Box~1 of the main text. Fields 10--33 were answered with yes or no unless other values are given.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Definitions of the data extraction fields in Box~1. Fields 1--9 were recorded for all articles; fields 10--19, 20--28, and 29--33 only for articles that met inclusion criterion A, B, or C, respectively. The complexity score (main text Section~2.3.4) is the number of fields 21--28 answered yes.}
+  \label{tab:fields}
+  \begin{tabular}{rlp{9.5cm}}
+    \hline
+    & Field & Definition \\
+    \hline
+    \multicolumn{3}{l}{\textit{All articles}} \\
+    1 & Author & Authors of the article. \\
+    2 & Year & Year of publication. \\
+    3 & Journal & Journal in which the article was published. \\
+    4 & Category & Main purpose or topic of the article (Table~\ref{tab:purpose}). \\
+    5 & Purpose of study & Short description of the aim of the article. \\
+    6 & Purpose of hunter-gathered data & What the hunting data were used for in the article. \\
+    7 & Number of species studied & Number of species analysed, or the species group if no number was given. \\
+    8 & Temporal extent & Number of years spanned by the hunting data used (main text Section~2.3.3). \\
+    9 & Origin territory & Territory or territories where the hunting data were collected. \\
+    \multicolumn{3}{l}{\textit{A: Data collection}} \\
+    10 & Mandatory & Hunters were required by law or regulation to report their harvest. \\
+    11 & Number bagged & The data include the number of animals harvested. \\
+    12 & Mass & The data include the body mass of harvested animals. \\
+    13 & Sex & The data include the sex of harvested animals. \\
+    14 & Age & The data include the age or age class of harvested animals. \\
+    15 & Physical collection & Physical samples were collected, such as tissue, jaws, or wings. \\
+    16 & GPS location & The location of each harvested animal was recorded precisely, for example with GPS. \\
+    17 & Catch effort & The data include hunting effort, such as days hunted or number of hunters. \\
+    18 & Researcher present & A researcher was present at the harvest as an observer and recorded information on it. \\
+    19 & Other & Other information collected with the hunting data (free text). \\
+    \multicolumn{3}{l}{\textit{B: Hunting bag estimation}} \\
+    20 & Estimate type & Whether the estimated hunting bag is a number of animals or a rate, such as animals per hunter or per area (values: number, rate, both). \\
+    21 & Bayesian & The estimation used Bayesian methods. \\
+    22 & Regression & The estimation used a regression model rather than a summary of the reported numbers. \\
+    23 & Structure: Space & The model includes spatial structure, such as differences between areas. \\
+    24 & Structure: Time & The model includes temporal structure, such as differences between years. \\
+    25 & Structure: Population & The model includes population structure, such as age or sex classes. \\
+    26 & Model selection & Alternative models were compared formally, for example with information criteria or cross-validation. \\
+    27 & Accounts for missing data & The estimation accounts for missing data, such as hunters who did not report. \\
+    28 & Model validation & The model was validated on data not used to fit it. \\
+    \multicolumn{3}{l}{\textit{C: Usage of hunting bag data}} \\
+    29 & Bayesian & The analysis that used the hunting bag data used Bayesian methods. \\
+    30 & Abundance/Density & The hunting bag data were used as a measure of abundance or density. \\
+    31 & Studying trends & The hunting bag data were used to study trends over time. \\
+    32 & Index/Input & Whether the hunting bag data were used as a proxy for something else, such as abundance (index), or taken as the actual number of animals harvested (input) (values: index, input, both). \\
+    33 & Uses bag as validation & The hunting bag data were used to validate other estimates or models. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Main purpose and topic}
+\label{sec:app_categories}
+Each article was assigned to one category for its main purpose or topic (field 4 in Box~1), or to more than one if it had several main purposes (main text Section~2.3.1). Table~\ref{tab:purpose} describes the categories and gives an example article for each.
+
+\begin{table}[H]
+  \centering
+  \caption{Categories for the main purpose or topic of the articles (field 4 in Box~1 of the main text), with a description and an example article for each. Articles that fitted none of the categories were classified as ``Other''.}
+  \label{tab:purpose}
+  \begin{tabular}{lp{5cm}p{5cm}}
+    \hline
+    Category & Description & Example (article title) \\
+    \hline
+    \multicolumn{3}{l}{\textit{Directly related to hunting management}} \\
+    \hline
+    Effects of harvest & Studied the effects \textbf{of} harvest on other phenomena. & Hunters serving the ecosystem: the contribution of recreational hunting to wild boar population control \\
+    \hline
+    Effects on harvest & Studied the effects of other phenomena \textbf{on} harvest. & Influence of habitat features and hunter behavior on white-tailed deer harvest \\
+    \hline
+    Validity of hunting data & Assessed how suitable hunting data are for research, for example by estimating bias or comparing them with other data sources. & Performance of hunting statistics as spatiotemporal density indices of moose (\textit{Alces alces}) in Norway \\
+    \hline
+    Estimate harvest & Estimated the total harvest of a region from incomplete data. & Harvest of waterfowl and Sandhill Crane in rural Alaska: Geographic and seasonal patterns \\
+    \hline
+    Harvest composition & Studied the composition of the harvest in a region, for example its age composition. & Sex and age composition of spring-hunted Eurasian beaver in Norway \\
+    \hline
+    \multicolumn{3}{l}{\textit{Not directly related to hunting management}} \\
+    \hline
+    Population dynamics & Studied how population parameters, such as mortality or fecundity, changed over time. & Large-scale population disappearances and cycling in the white-lipped peccary, a tropical forest mammal \\
+    \hline
+    Population parameters & Estimated population parameters, such as survival or fecundity. & Calibrating Recruitment Estimates for Mourning Doves From Harvest Age Ratios \\
+    \hline
+    Social studies & Studied social aspects, such as motivations, behaviour, and choice. & Geographic Variation in Band Reporting Rates for Mallards Based on Reward Banding \\
+    \hline
+    Species distribution & Studied how species are distributed geographically. & Does the American mink displace the European polecat? A need for more research on interspecific competition between invasive and native species \\
+    \hline
+    Infectious disease & Studied the spread or prevalence of infectious diseases. & Epidemiological factors conditioning sarcoptic mange spreading in wild boar (\textit{Sus scrofa}) \\
+    \hline
+    Environmental studies & Studied the spread or prevalence of toxins, metals, or other contaminants in the environment. & Fallow deer deaths during aerial-1080 poisoning of possums in the Blue Mountains, Otago, New Zealand \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Territory data}
+This section describes how study locations were assigned to territories (Table~\ref{tab:territories}) and how the number of wildlife papers per territory was counted in Scopus (Section~\ref{sec:app_scopus}).
+
+\begin{table}[H]
+  \centering
+  \caption{Assignment of study locations to territories. We use ``territory'' rather than ``country'' because not all study areas are, or have always been, sovereign states. Territories that changed name are referred to by their current name in Natural Earth (e.g.\ Czechia, North Macedonia). Locations not listed here were used as reported.}
+  \label{tab:territories}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{7.5cm}}
+    \hline
+    Location in article & Territory used & Note \\
+    \hline
+    Subnational regions (e.g.\ Scotland, Qu\'ebec, US states, Russian Far East) & The country they belong to & GDP per capita and the biodiversity score are only available at the national level. \\
+    \hline
+    Greenland & Greenland & Autonomous territory within the Kingdom of Denmark, treated as its own territory. Biodiversity score set to 0, the value that anchors the lower end of the National Biodiversity Index (NBI). \\
+    \hline
+    Serbia & Serbia & The NBI lists Serbia and Montenegro together as Yugoslavia; Serbia was given this score (0.51). \\
+    \hline
+    Luxembourg & Luxembourg & Not covered by the NBI; given the mean score of Belgium, France, and Germany (0.41). \\
+    \hline
+    Supranational region (``Europe'') & None & Four articles, excluded from all analyses by territory. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Search for wildlife papers in Scopus}
+\label{sec:app_scopus}
+The number of wildlife papers per territory, $W_T$ (Section 2.4 of the main text), was counted with the Scopus Search API on 21 October 2026. For each territory with a biodiversity score, we ran the query below, with the name of the territory in place of \texttt{<territory>}. Where papers commonly use more than one name for a territory, the names were combined with OR (e.g.\ \texttt{"United States" OR "USA"}, or \texttt{"Czechia" OR "Czech Republic"}). Only the number of hits was used.
+
+\begin{verbatim}
+TITLE-ABS-KEY((wildlife OR "wild animal*" OR "game species"
+   OR mammal* OR bird* OR avian OR waterfowl OR ungulate* OR deer
+   OR carnivore* OR rodent* OR primate* OR reptile* OR lizard*
+   OR snake* OR turtle* OR tortoise* OR crocodil* OR seal OR seals
+   OR pinniped*) AND ("<territory>"))
+   AND SUBJAREA(AGRI OR ENVI OR VETE) AND DOCTYPE(ar)
+   AND LANGUAGE(english) AND PUBYEAR < 2026
+\end{verbatim}
+
+For 13 large territories where papers often name only a state, province, or region (Argentina, Australia, Brazil, Canada, China, India, Indonesia, Malaysia, Mexico, Russia, South Africa, the United Kingdom, and the United States), a second query combined the name of the territory with the names of its states or provinces, and this count was used. Names that also match another territory or a common word were left out (for example Georgia, Victoria, and Wales). The full lists of names are given in the code repository.
+
+\newpage
+
+\section{Model diagnostics and sensitivity analysis}
+
+All models presented in the main text were subject to several diagnostic tests and sensitivity analyses. These were performed in R \citep{R_language} and Stan \citep{Stan}, using CmdStanR \citep{cmdstanr}, loo \citep{loo_art}, and ggplot2 \citep{ggplot}. Firstly, models that produced divergent transitions were reparameterized or refitted with a higher target acceptance rate (\texttt{adapt\_delta}) until no divergences remained. Then model convergence was further assessed via visual inspection of trace plots and the Gelman--Rubin diagnostic $\hat{R}< 1.1$  (Table~\ref{tab:diagnostics}).
+
+Pareto-$\hat{k}$ values were used to identify influential observations, and posterior predictive p-values to check model fit. Collinearity among predictors was assessed with variance inflation factors and was weak in all models (Table~\ref{tab:vif}). Pareto smoothed importance sampling leave-one-out cross-validation (PSIS-LOO-CV; \citealp{loo_art}) was used to compare model structures for the number of articles model (Table~\ref{table:LOO-table-nr_articles}).
+
+Prior sensitivity was assessed by refitting each model with narrower and wider priors on the coefficients and comparing the resulting posterior distributions. The prior distributions were also compared with the posterior distributions to check that the models had learned from the data. Pointwise posterior predictive p-values (randomized PIT values) were analysed where appropriate. Finally, replicated data sets were compared with the observed data: their means and standard deviations for the number of articles and temporal extent models, and their category counts for the other models. All code for the models and diagnostics is available at \url{https://github.com/snojbel/scoping-review-hunting-data}. The results of the main diagnostic tests are given below, per model.
+
+\begin{table}[H]
+  \centering
+  \caption{Variance inflation factors (VIF) for the predictors in each model, calculated from the standardized predictors (Pred.) and from the posterior correlations between the coefficients (Post.). A VIF of 1 indicates no collinearity. All VIFs were below 1.3 from the predictors and below 2.1 from the posterior, so coefficients were interpreted directly from the full models. $N$ is the number of territories for the number of articles model and the number of articles for the other models. The model of income level over time has only one predictor, publication year, so no VIF applies.}
+  \label{tab:vif}
+  \begin{tabular}{lrcccccc}
+    \hline
+     & & \multicolumn{2}{c}{GDP per capita} & \multicolumn{2}{c}{Biodiversity} & \multicolumn{2}{c}{Publication year} \\
+    \cline{3-8}
+    Model & $N$ & Pred. & Post. & Pred. & Post. & Pred. & Post. \\
+    \hline
+    Number of articles & 152 & 1.17 & 1.28 & 1.17 & 1.28 & -- & -- \\
+    Dataset temporal extent & 481 & 1.14 & 1.524 & 1.07 & 1.338 & 1.07 &  1.181 \\
+    Study scope & 501 & 1.14 & 2.05 & 1.07 & 1.70 & 1.08 & 1.36 \\
+    Model complexity & 159 & 1.21 & 1.56 & 1.18 & 1.39 & 1.04 & 1.18 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Convergence and fit diagnostics for the main fit of each model: the number of divergent transitions, the largest $\hat{R}$, the smallest bulk and tail effective sample size (ESS), and the largest Pareto-$\hat{k}$. $\hat{R}$ and ESS are given for the population-level parameters, the between-territory standard deviation, and the precision parameter where the model has one. Each model was sampled with four chains of 2000 post-warm-up iterations (8000 draws).}
+  \label{tab:diagnostics}
+  \begin{tabular}{lrccccc}
+    \hline
+    Model & $N$ & Divergences & Max $\hat{R}$ & Min bulk ESS & Min tail ESS & Max Pareto-$\hat{k}$ \\
+    \hline
+    Number of articles & 152 & 0 & 1.002 & 3681 & 4349 & 0.6261 \\
+    Dataset temporal extent & 481 & 0 & 1.003 & 2066 & 3092 & 0.5188 \\
+    Study scope & 501 & 0 & 1.003 & 1486 & 1459 & 0.46 \\
+    Model complexity & 159 & 0 & 1.001 & 2465 & 3706 & 0.46 \\
+    Income level over time & 503 & 0 & 1.001 & 5942 & 4854 & 0.15 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+
+\subsection{Number of Articles}
+
+The model for estimating the number of articles with the best leave-one-out cross-validation score used a Negative binomial. The Poisson distribution was not flexible enough to predict the data (Table~\ref{table:LOO-table-nr_articles}). The distributions for the priors on $\beta_1$ and $\beta_2$ are clearly distinct from their posterior distributions (Figure~\ref{fig:prior_posterior_nr}). The replicated means and standard deviations overlap well with the observed mean and standard deviation (Figure~\ref{fig:p_value_nr}~and~\ref{fig:p_value_sd_nr}). Setting both narrower and wider prior distributions resulted in very similar posterior distributions for the estimated coefficients, which suggests the results are not sensitive to reasonable prior specification (Figure~\ref{fig:prior_sensitivity_gdp_nr}). The overall results of the diagnostic tests suggest that the model is adequately justified by the data. 
+
+ \begin{table}[H]
+ \centering
+    \begin{tabular}{lcc}
+        \hline
+         Model & Elpd diff  & SE diff\\
+         \hline
+         \hline
+         1. BetaBinomial  & 0 & 0 \\
+         \hline
+         2. Binomial & -94.3 & 36.7 \\
+         \hline
+         \hline
+    \end{tabular}
+\caption{Model comparison for Number of articles model using PSIS-LOO-CV.}
+\label{table:LOO-table-nr_articles}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.4\textwidth}
+    \includegraphics[width=\textwidth]{senitivity_figures/number_of_articles/appendix_figure_1_a_prior_posterior_b1_number_of_articles.pdf}
+    \caption{ }
+    \label{fig:prior_posterior_b1_nr}
+    \end{subfigure}
+    ~
+    \begin{subfigure}{0.4\textwidth}
+    \includegraphics[width=\textwidth]{senitivity_figures/number_of_articles/appendix_figure_1_b_prior_posterior_b2_number_of_articles.pdf}
+    \caption{ }
+    \label{fig:prior_posterior_b2_nr}  
+    \end{subfigure}
+    \caption{Comparison of Prior and Posterior probability for (a) $\beta_1$ and (b) $\beta_2$ in model estimating the number of articles within a territory. The dashed line is the prior density and the solid line is the posterior density. The posteriors are clearly distinct from the priors, confirming the model is influenced by the data.}
+    \label{fig:prior_posterior_nr}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.4\textwidth}
+    \includegraphics[width=\textwidth]{senitivity_figures/number_of_articles/appendix_figure_2_a_p_mean_number_of_articles.pdf}
+    \caption{ }
+    \label{fig:p_value_mean_nr}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.4\textwidth}
+     \includegraphics[width=\textwidth]{senitivity_figures/number_of_articles/appendix_figure_2_b_p_sd_number_of_articles.pdf}  
+     \caption{ }
+     \label{fig:p_value_sd_nr}
+    \end{subfigure}
+    \caption{The distribution of (a) means and (b) standard deviations(sd) in replicated data sets for the number of articles model. The vertical dashed line is the observed (a) mean and (b) sd.}
+    \label{fig:p_value_nr}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.4\textwidth}
+    \includegraphics[width=\textwidth]{senitivity_figures/number_of_articles/appendix_figure_3_a_prior_sensitivity_gdp_number_of_articles.pdf}
+    \caption{ }
+    \label{fig:prior_sensitivity_gdp_nr}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.4\textwidth}
+    \includegraphics[width=\textwidth]{senitivity_figures/number_of_articles/appendix_figure_3_b_prior_sensitivity_nbi_number_of_articles.pdf}
+    \caption{ }
+    \label{fig:prior_sensitivity_nbi_nr}
+    \end{subfigure}
+    \caption{The estimate for (a) $\beta_1$ and (b) $\beta_2$ using different priors in the number of articles model. The dashed line represents the estimated mean value for the model presented in the article. The prior distributions for the standard deviation where $s \sim \text{Exponential}([1,2, 1/2, 1/3])$.}
+    \label{prior_sensitivity_nr}
+\end{figure}
+
+
+
+\newpage
+
+\subsection{Dataset temporal extent}
+
+The model's replicated means and standard deviations corresponded well to the observed values (Figure~\ref{fig:p_value_length}). The pointwise posterior predictive p-values were approximately uniformly distributed. Meaning around 10\% of the estimated values fell in the 10th percentile, and 20\% fell in the 20th percentile and so forth (Figure~\ref{fig:p_value_pointwise_length}). The comparison of the prior and posterior for the estimated $\beta$-values make it clear that the model has been influenced by the data (Figure~\ref{fig:prior_posterior_length}). The result of the prior sensitivity analysis suggest model inference is not sensitive to reasonable prior specification (Figure~\ref{fig:prior_sensitivity_length}). When very wide priors were used model diagnostics such as tree depth limit and divergences worsened. The overall results of the diagnostic tests suggest that the model is adequately justified by the data. 
+
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]{senitivity_figures/temporal_extent/appendix_figure_4_a_prior_posterior_gdp_length_of_data.pdf} \label{fig:prior_posterior_b1_length}
+        \caption{ $\beta_1$}
+    \end{subfigure}
+    ~
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]{senitivity_figures/temporal_extent/appendix_figure_4_b_prior_posterior_nbi_length_of_data.pdf}
+        \label{fig:prior_posterior_b2_length}
+        \caption{$\beta_2$}
+    \end{subfigure}
+    ~
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]{senitivity_figures/temporal_extent/appendix_figure_4_c_prior_posterior_year_length_of_data.pdf}
+        \label{fig:prior_posterior_z_country_length}
+        \caption{$\beta_3$}
+    \end{subfigure}
+    \caption{Comparison of Prior and Posterior probability for (a) $\beta_1$, (b) $\beta_2$, and (c)$\beta_3$ in model estimating dataset temporal extent of articles. The dashed line is the prior density and the solid line is the posterior density. The posteriors are clearly distinct from the priors, confirming the model is influenced by the data.}
+    \label{fig:prior_posterior_length}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.4\textwidth}
+        \includegraphics[width=\textwidth]{senitivity_figures/temporal_extent/appendix_figure_5_a_p_mean_length_of_data.pdf}
+    \label{fig:p_value_mean_length}
+    \caption{ }
+    \end{subfigure}
+    ~
+     \begin{subfigure}{0.4\textwidth}
+         \includegraphics[width=\textwidth]{senitivity_figures/temporal_extent/appendix_figure_5_b_p_sd_length_of_data.pdf}
+         \label{fig:p_value_sd_length}
+         \caption{ }
+    \end{subfigure}
+    \caption{The distribution of (a) means and (b) standard deviations(sd) in replicated data sets for the dataset temporal extent model. The vertical dashed line is the observed (a) mean and (b) sd.}
+    \label{fig:p_value_length}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{senitivity_figures/temporal_extent/appendix_figure_6_p_pointwise_length_of_data.pdf}
+    \caption{Distribution of randomised PIT values for the dataset temporal extent model. The dashed line indicates the expected frequency under a well-calibrated model (uniform distribution).}
+    \label{fig:p_value_pointwise_length}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]{senitivity_figures/temporal_extent/appendix_figure_7_a_prior_sensitivity_gdp_length.pdf}  
+        \caption{$\beta_1$ }
+        \label{fig:prior_sensitivity_gdp_length}
+    \end{subfigure}
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=\textwidth]{senitivity_figures/temporal_extent/appendix_figure_7_b_prior_sensitivity_nbi_length.pdf}
+        \caption{$\beta_2$ }
+        \label{fig:prior_sensitivity_nbi_length}
+    \end{subfigure}
+    ~
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width = \textwidth]{senitivity_figures/temporal_extent/appendix_figure_7_c_prior_sensitivity_year_length.pdf}
+        \caption{$\beta_3$}
+        \label{fig:prior_sensitivity_year_length}
+    \end{subfigure}
+    
+    \caption{The estimate for (a) $\beta_1$, (b) $\beta_2$, and (c) $\beta_3$ using different priors in the dataset temporal extent model. The dashed line represents the estimated mean value for the model presented in the article. The prior distributions for the standard deviation where $s \sim \text{Exponential}([1,2, 1/2, 1/3])$.}
+    \label{fig:prior_sensitivity_length}
+\end{figure}
+
+
+\newpage
+
+
+\subsection{Study scope}
+
+The distributions for the priors on $\beta_1$, $\beta_2$, and $\beta_3$ are clearly distinct from their posteriors, confirming that the model has learned from the data (Figure~\ref{fig:prior_posterior_scope}). Posterior predictive checks using randomized probability integral transform (PIT) values showed an approximately uniform distribution across observations, indicating adequate calibration (Figure~\ref{fig:pit_scope}). The observed and replicated scope category counts were in close agreement (Figure~\ref{fig:ppc_bars_scope}). Different values for the slope priors did not change the conclusions, suggesting that the results are not sensitive to reasonable prior specification (Figure~\ref{fig:prior_sensitivity_scope}). The overall results of the diagnostic tests suggest that the model is adequately justified by the data.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{senitivity_figures/study_scope/appendix_figure_8_prior_posterior_scope.pdf}
+    \caption{Comparison of prior (dashed) and posterior (solid) distributions for the slope coefficients in the study scope model: GDP per capita ($\beta_1$), biodiversity ($\beta_2$), and publication year ($\beta_3$). The prior is $\text{Normal}(0, 1)$. The posteriors are clearly distinct from the priors, confirming that the model is influenced by the data.}
+    \label{fig:prior_posterior_scope}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{senitivity_figures/study_scope/appendix_figure_9_pit_histogram_scope.pdf}
+    \caption{Distribution of randomized PIT values for the study scope model. The dashed line indicates the expected frequency under a well-calibrated model (uniform distribution).}
+    \label{fig:pit_scope}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{senitivity_figures/study_scope/appendix_figure_10_ppc_bars_scope.pdf}
+    \caption{Observed versus replicated scope category counts for the study scope model. Bars ($y$) show the observed number of articles per scope category; points and lines ($y_{\text{rep}}$) show the median and 90\% interval of the counts in data sets replicated from the posterior.}
+    \label{fig:ppc_bars_scope}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{senitivity_figures/study_scope/appendix_figure_11_prior_sensitivity_scope.pdf}
+    \caption{Prior sensitivity analysis for the slope coefficients in the study scope model. The posteriors under three different slope priors ($\beta \sim \text{Normal}(0, 1)$, the main prior; $\text{Normal}(0, 0.5)$; and $\text{Normal}(0, 2.5)$) are overlaid. With $\text{Normal}(0, 0.5)$, the between-territory standard deviation also had a different prior, $\sigma_{\text{T}} \sim \text{Exponential}(1)$ instead of $\text{half-Student-}t(3, 0, 2.5)$. The dashed line marks the posterior mean under the main prior.}
+    \label{fig:prior_sensitivity_scope}
+\end{figure}
+
+
+\newpage
+
+\subsection{Model complexity}
+
+The distributions for the priors on $\beta_1$, $\beta_2$, and $\beta_3$ are clearly distinct from their posteriors, confirming that the model has learned from the data (Figure~\ref{fig:prior_posterior_complexity}). An increased target acceptance rate (\texttt{adapt\_delta} $= 0.99$) was used to eliminate divergent transitions during sampling. Posterior predictive checks using randomized PIT values showed an approximately uniform distribution across observations, indicating adequate calibration (Figure~\ref{fig:pit_complexity}). The observed and replicated complexity count distributions were in close agreement (Figure~\ref{fig:ppc_bars_complexity}). Different values for the slope priors did not change the conclusions, suggesting that the results are not sensitive to reasonable prior specification (Figure~\ref{fig:prior_sensitivity_complexity}). The overall results of the diagnostic tests suggest that the model is adequately justified by the data.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{senitivity_figures/model_complexity/appendix_figure_12_prior_posterior_complexity.pdf}
+    \caption{Comparison of prior (dashed) and posterior (solid) distributions for the slope coefficients in the model complexity model: GDP per capita ($\beta_1$), biodiversity ($\beta_2$), and publication year ($\beta_3$). The prior is $\text{Normal}(0, 1)$. The posteriors are clearly distinct from the priors, confirming that the model is influenced by the data.}
+    \label{fig:prior_posterior_complexity}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{senitivity_figures/model_complexity/appendix_figure_13_pit_histogram_complexity.pdf}
+    \caption{Distribution of randomized PIT values for the model complexity model. The dashed line indicates the expected frequency under a well-calibrated model (uniform distribution).}
+    \label{fig:pit_complexity}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{senitivity_figures/model_complexity/appendix_figure_14_ppc_bars_complexity.pdf}
+    \caption{Observed versus replicated complexity score counts for the model complexity model. Bars ($y$) show the observed number of articles per complexity score; points and lines ($y_{\text{rep}}$) show the median and 90\% interval of the counts in data sets replicated from the posterior.}
+    \label{fig:ppc_bars_complexity}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{senitivity_figures/model_complexity/appendix_figure_15_prior_sensitivity_complexity.pdf}
+    \caption{Prior sensitivity analysis for the slope coefficients in the model complexity model. The posteriors under three different slope priors ($\beta \sim \text{Normal}(0, 1)$, the main prior; $\text{Normal}(0, 0.5)$; and $\text{Normal}(0, 2.5)$) are overlaid. With $\text{Normal}(0, 0.5)$, the between-territory standard deviation also had a different prior, $\sigma_{\text{T}} \sim \text{Exponential}(1)$ instead of $\text{half-Normal}(0, 1)$. The dashed line marks the posterior mean under the main prior.}
+    \label{fig:prior_sensitivity_complexity}
+\end{figure}
+
+\newpage
+
+\subsection{Income level}
+
+The distribution for the prior on $\beta$ is clearly distinct from its posterior, confirming that the model has learned from the data (Figure~\ref{fig:prior_posterior_income}). Posterior predictive checks using randomized PIT values showed an approximately uniform distribution across observations, indicating adequate calibration (Figure~\ref{fig:pit_income}). The observed and replicated counts of articles on high-income and non-high-income territories were in close agreement (Figure~\ref{fig:ppc_bars_income}). Different values for the slope prior did not change the conclusions, suggesting that the results are not sensitive to reasonable prior specification (Figure~\ref{fig:prior_sensitivity_income}). The overall results of the diagnostic tests suggest that the model is adequately justified by the data.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{senitivity_figures/countries_over_time/appendix_figure_16_prior_posterior_income.pdf}
+    \caption{Comparison of prior (dashed) and posterior (solid) distributions for the publication year coefficient ($\beta$) in the income level model. The prior is $\text{Normal}(0, 1)$. The posterior is clearly distinct from the prior, confirming that the model is influenced by the data.}
+    \label{fig:prior_posterior_income}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{senitivity_figures/countries_over_time/appendix_figure_17_pit_histogram_income.pdf}
+    \caption{Distribution of randomized PIT values for the income level model. The dashed line indicates the expected frequency under a well-calibrated model (uniform distribution).}
+    \label{fig:pit_income}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{senitivity_figures/countries_over_time/appendix_figure_18_ppc_bars_income.pdf}
+    \caption{Observed versus replicated counts of articles on high-income and non-high-income territories for the income level model. Bars ($y$) show the observed number of articles; points and lines ($y_{\text{rep}}$) show the median and 90\% interval of the counts in data sets replicated from the posterior.}
+    \label{fig:ppc_bars_income}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{senitivity_figures/countries_over_time/appendix_figure_19_prior_sensitivity_income.pdf}
+    \caption{Prior sensitivity analysis for the publication year coefficient in the income level model. The posteriors under three different priors ($\beta \sim \text{Normal}(0, 1)$, the main prior; $\text{Normal}(0, 0.5)$; and $\text{Normal}(0, 2.5)$) are overlaid. The dashed line marks the posterior mean under the main prior.}
+    \label{fig:prior_sensitivity_income}
+\end{figure}
+
+\bibliography{References, extra_reference}
+
+\end{document}

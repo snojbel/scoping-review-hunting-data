@@ -1,0 +1,494 @@
+\documentclass[fleqn]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage[most]{tcolorbox}
+\usepackage{natbib} % For references
+\usepackage{authblk} % For setting multiple authors and author affilations
+\usepackage[includehead]{geometry}   % Used so we can change the margin size
+\usepackage{wrapfig}  % To "easily" wrap figures
+\usepackage[table]{xcolor} % Change colors on tables
+\usepackage{caption}
+\usepackage{subcaption}   % For caption below subfigures
+\geometry{margin=2 cm}
+\usepackage{fancyhdr} % For headers and footers
+\pagestyle{fancy}
+\usepackage{tikz} % for flow diagrams
+\usepackage{newfloat}
+%\usepackage[colorlinks=False]{hyperref}
+\DeclareFloatingEnvironment{boxes} %\box and \Box is taken
+\renewcommand{\boxesname}{Box}     %but I want it called `Box`
+%\newcommand{\boxref}[1]{\hyperref[{#1}]{Box~\ref*{#1}}}
+\usetikzlibrary{shapes.geometric, arrows}
+\usetikzlibrary{fit}
+\usetikzlibrary{positioning}
+\usetikzlibrary{calc}
+\usepackage{lineno}
+%define flow chart things:
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, fill=black!10]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+\tikzstyle{dotted_arrow} = [dashed, ->, >=stealth]
+\tikzstyle{titlebox} = [rectangle, rounded corners, minimum width = 1 cm, minimum height = 2 cm, fill = magenta!30]
+
+\bibliographystyle{myamnatnat}
+
+\newtcolorbox[
+  auto counter%,
+  %number within=section
+]{mybox}[2][]{%
+  fonttitle=\bfseries,
+  sharp corners = all, 
+  title={Box~\thetcbcounter},
+  label=#2,
+  #1
+}
+\title{Hunting data across space and time: A scoping review of research using hunter-gathered data and their applications}
+\author[a, b, 1]{Izabel Eriksson}
+\author[a, 1]{Doortje Theunissen}
+\author[a, b]{Göran Bergqvist}
+\author[a, *]{Tom Lindström}
+\affil[a]{Department of Physics, Chemistry, and Biology, Division of Theoretical Biology, Linköping University, Linköping, Sweden}
+\affil[b]{Swedish Association of Hunting \& Wildlife Management, Sweden}
+\affil[*]{Corresponding author. Email address: tom.lindstrom@liu.se}
+\affil[1]{Izabel Eriksson and Doortje Theunissen contributed equally to this work.}
+
+\date{September 2026}
+
+
+\begin{document}
+\maketitle
+\linenumbers
+\setcounter{section}{0}
+
+\newpage
+
+\section*{Abstract}
+
+Hunting exists across the globe and creates recreational, economic, and cultural value. Many hunters also participate in biodiversity monitoring. The resulting data can span decades and have been used to answer questions that go well beyond hunting management. Hunting data are also cost-effective and have the benefit of involving local communities in conservation action. In this scoping review, we methodically map the purposes, methods, and geographic distribution of research using hunting data. We also perform exploratory analyses of the distribution of this research. The 514 articles reviewed covered a wide variety of research topics. About 51\% were directly related to hunting management, such as hunting effects and harvest composition. Topics not directly related to hunting management included estimating population abundance, determining species distributions, and investigating infectious disease spread. Most articles (84\%) came from high-income territories, and we found no indication that the representation of lower-income territories has increased over time. Territories with a lower gross domestic product (GDP) per capita were also associated with a smaller proportion of wildlife articles using hunting data and with less complex statistical models, whereas the biodiversity of a territory showed no such association. This suggests that the potential of hunting data for ecological research is realized less in territories with lower GDP per capita.
+
+ 
+\section*{Keywords}
+Hunting data; Citizen science; Wildlife management; Data usage; Conservation; Biodiversity monitoring; Bayesian modelling
+
+\section{Introduction}
+Hunting exists across the globe and creates recreational, economic, and cultural value \citep{kaschula_quantity_2009,golden_economic_2014,natcher_conservation_2021}. In many countries, hunters also participate in biodiversity monitoring \citep{pellikka_motives_2007,cretois_hunters_2020}. The resulting monitoring data can span decades and, for many game species, are the only long-term monitoring data available \citep{apollonio_european_2010}. 
+
+Even the simplest form of data gathered by hunters, a count of harvested animals, can carry a useful ecological signal. Aggregated over time and space, harvest counts have been used to estimate population sizes and trends \citep[e.g.][]{allen_bayesian_2018}, inform harvest quotas through demographic models \citep[e.g.][]{andren_harvest_2020}, assess species distributions \citep[e.g.][]{thulin_hunting_2021}, and estimate the timing of migration that may signal broader ecological change \citep[e.g.][]{andreotti_hunting_2022}. When hunters also record the sex, age class, and body mass of each animal, or submit tissue, wings, or jawbones for laboratory analysis, the resulting data can reveal reproductive rates, parasite burden, and disease status. These additional attributes, combined with the spatial and seasonal structure that hunting regulations impose, give hunting data a demographic resolution that many other long-term monitoring sources lack. The expanded datasets have supported work on infectious disease dynamics \citep[e.g.][]{schulz_analysis_2019}, harvest-induced trait change \citep[e.g.][]{coltman_undesirable_2003}, and the social and economic dimensions of hunting \citep[e.g.][]{golden_economic_2014,bradshaw_meeting_2019}, questions that extend beyond hunting management.
+
+Hunting data are citizen-generated data and analysing them comes with difficulties similar to those of citizen science data. Their reliability can be affected by observer variability, selection bias, and recall bias \citep{aubry_increasing_2020,jones_consequences_2020}. Methods have been developed to correct for these biases using data validation, auxiliary data, or knowledge about the system \citep{silvertown_new_2009, imperio_investigating_2010}. However, even when taking possible bias into account, hunting data are a valuable resource considering their cost-effectiveness \citep{mansson_survey_2011}. Hunter-based reporting can capture substantially more data per unit cost than researcher-led alternatives in the same system \citep{rist_hunter_2010}. An important benefit of hunting data being citizen-generated is the involvement of local actors in biodiversity monitoring. Target 21 of the Kunming–Montreal Global Biodiversity Framework aims to “ensure that knowledge is available and accessible to guide biodiversity action”, and the framework emphasizes participatory governance of biodiversity \citep{convention_on_biological_diversity_cop15_2022}. There are already many countries that are taking advantage of hunting data as a resource for wildlife management. A review of the involvement of hunters in biodiversity monitoring in Europe found that 32 out of the 36 countries in the study use hunter-based monitoring for at least one species group. The authors asserted that collaborations between hunters and scientists should be a standard partnership for biodiversity conservation \citep{cretois_hunters_2020}.
+
+Given that hunting data can be a valuable and cost-effective conservation tool, one might expect their use to be as widespread as hunting itself. However, between the hunter in the field and a wildlife manager or scientist sits a layer of data infrastructure: reporting frameworks that standardize what is recorded, curation systems that aggregate and quality-assure submissions across years and regions, and databases that make the resulting records available. Such infrastructure, and the research capacity behind it, is unevenly distributed across the globe. Biodiversity data are more abundant in countries with high gross domestic product (GDP) per capita, a high proportion of English speakers, and high security levels \citep{amano_four_2013}. Gaps in species occurrence data are explained mainly by distance to researchers, local research funding, and participation in data-sharing networks \citep{meyer_global_2015}. Finally, comparatively little conservation research is carried out in the most biodiverse countries \citep{wilson_conservation_2016}. In regions where data are sparse, researchers may need to create projects with a larger scope, both gathering and analysing the data themselves  \citep[e.g.][]{brodie_understanding_2021}, whereas regions with pre-existing data available enable researchers to focus only on creating statistical models or improving pre-existing procedures  \citep[e.g.][]{lindstrom_estimating_2022, lindstrom_updating_2024}. Being able to focus only on creating models could also enable more complex statistical methods. 
+
+In this review we map the main purpose or topic, methods, species, and geographic distribution of research using hunting data. To explore how the use of hunting data in research is distributed, we perform exploratory analyses to examine whether the geography of literature using hunting data aligns with territory-level GDP per capita and/or biodiversity, and whether the temporal extent of datasets, analytical complexity, and scope of individual articles differ across these gradients. We also examine whether the representation of lower-income territories has changed over time. Our hypotheses are that higher GDP per capita, a measure of financial means, will allow researchers to publish more articles, have longer datasets, and focus on developing more complex statistical procedures, while studies from territories with lower GDP will need to have a larger scope. We compare the number of articles with each territory’s overall wildlife research output, and test two competing hypotheses for the share of wildlife research that uses hunting data: this share is higher in territories with lower GDP, because hunting data are cost-effective, or it is higher in territories with higher GDP, because they have more of the infrastructure needed to use such data. Territory biodiversity score is included as an additional predictor, given the pattern found for conservation research in general (\citealp{wilson_conservation_2016}).
+
+Because we map the literature on hunting data rather than synthesize evidence on a specific question, we consider this a scoping review rather than a systematic review \citep{arksey_scoping_2005, munn_systematic_2018}. 
+\vspace{0.3cm}
+\noindent
+\begin{mybox}[title = Data extraction fields]{Extraction_fields}
+(1)	Author	\\
+(2) Year\\
+(3) Journal\\
+(4) Category \\
+(5) Purpose of study\\
+(6) Purpose of hunter-gathered data \\
+%(7) Machine Learning \\
+(7) Number of species studied \\
+(8) Temporal extent of dataset in years \\
+(9) Origin territory/territories of datasets\\
+\vspace{\baselineskip}
+
+\begin{tcolorbox}[squeezed title = A: Data collection (Yes/No), nobeforeafter, width = 5.2cm,sharp corners=all]
+(10) Mandatory  \\
+(11) Number bagged \\	
+(12) Mass\\	
+(13) Sex \\
+(14) Age \\
+(15) Physical collection \\
+(16) GPS location \\
+(17) Catch effort\\
+(18) Researcher present\\
+(19) Other
+\end{tcolorbox}
+\begin{tcolorbox}[squeezed title = B: Hunting bag estimation (Yes/No), nobeforeafter, width = 6cm,sharp corners=all]
+(20) Estimate type \\
+(21) Bayesian \\
+(22) Regression	\\
+(23) Structure: Space	\\
+(24) Structure: Time	\\
+(25) Structure: Population	\\
+(26) Model selection	\\
+(27) Accounts for missing data	\\
+(28) Model validation  \vspace{1\baselineskip}
+\end{tcolorbox}
+\begin{tcolorbox}[squeezed title = C: Usage of hunting bag data (Yes/No), nobeforeafter, width = 5.4cm,sharp corners=all]
+(29) Bayesian	\\
+(30) Abundance/Density \\
+(31) Studying trends \\
+(32) Index/Input	\\
+(33) Uses bag as validation \vspace{5\baselineskip}
+\end{tcolorbox}
+\end{mybox}
+\noindent\begin{minipage}{\textwidth}
+\captionof{boxes}{An overview of the information extracted from included articles. Fields 1--9 were recorded for all included articles. Depending on which inclusion criteria (A--C) were met, further fields were recorded (10--33). Definitions of the fields are given in Appendix A.}\label{box}
+\end{minipage}
+
+\section{Methods}
+
+\subsection{Search and eligibility}
+\label{sec:search}
+An unstructured literature search was performed before the start of the review to establish relevant keywords for the systematic search and to decide what information should be extracted from articles. We evaluated about 50 articles which used or gathered hunting data. When we use the term “hunting data” or “hunter-gathered data”, we are referring to all data gathered by hunters during the regular hunting practice of the region. Therefore, we did not include articles that used or gathered data from experimental set-ups. Our definition of hunting data allows for a variety of data types (e.g. number of harvested animals, physical samples of harvested animals, and locations of felled game). We also limited the scope to land mammals, birds, reptiles, and seals, the animal groups that are commonly hunted across countries. The search terms, eligibility criteria, and extraction fields were set out in an internal protocol before the systematic search. This protocol was not registered or published.
+
+Articles were considered eligible if they fulfilled at least one of three criteria. Criterion A: hunting data were collected explicitly for the study in question, or for the sake of collecting and sharing data. Criterion B: the article estimated the total hunting bag or an equivalent quantity, for example hunting rate or total mass of hunted animals. Criterion C: the article used hunting data for something other than estimating the hunting bag, or used hunting bag estimates for a secondary purpose.
+
+On 29 September 2025, Scopus and the Web of Science Core Collection were searched with the terms ``hunting bag OR harvest bag'' and ``harvest AND hunting AND data'' in titles, abstracts, and keywords (Scopus: TITLE-ABS-KEY; Web of Science: Topic), without further limits. Records with missing information on either the author or journal were discarded, as were records that did not indicate English as the main language and records described as a book chapter, a letter, or an erratum. Reviews were kept at this stage but excluded during full-text screening. This first filtering step brought the number of hits down from 3082 to 2701 for the Scopus searches and from 3939 to 3275 for Web of Science. The resulting records were defined as identified records and were the starting point of the screening process in Figure~\ref{fig:flow_diagram}.
+
+\subsection{Screening}
+\label{sec:screening}
+Removal of duplicates resulted in 3965 remaining records in total. The titles and abstracts of these records were screened for eligibility by the two main authors of this review independently, and an article was kept for full-text screening if at least one of them marked it as potentially eligible. After title and abstract screening, a total of 1143 articles were marked as potentially eligible. Due to time constraints, a random sample of 610 of these articles was sought for full-text retrieval, of which 603 were retrieved. All counts of articles in this review therefore refer to this random subsample of roughly half of the potentially eligible literature. The retrieved articles were read in full by one of the two main authors and were included in the final study set if they were deemed to fulfil one or more of the three inclusion criteria. If there was any doubt that an article should be included, both main authors read the article and came to a decision together. After full-text screening, 514 articles were included in the review. The entire screening process is documented in Figure~\ref{fig:flow_diagram}.
+
+\begin{figure}
+\begin{tikzpicture}
+% Identification
+\node (scopus) [startstop, align = left] {Records identified through Scopus\\ n = 2701};
+\node (wos) [startstop, right = 1cm of scopus, align = left] {Records identified through Web of Science\\ n = 3275};
+\node (tot_id) [startstop, align=left, below=1.5cm of $(scopus.south east)!0.5!(wos.south west)$] {Records identified \\ n = 5976};
+\node (ex_doubles) [startstop, right = 2 cm of tot_id, align = left] {Duplicates removed \\ n = 2011};
+
+\coordinate (id_top) at ([xshift=-2cm,yshift=0.5cm]scopus.north west);
+\coordinate (id_bottom) at ([yshift=-0.5cm]id_top |- ex_doubles.south);
+
+\node (identify) [titlebox, fit={(id_top) (id_bottom)}, inner sep=0pt] {};
+\node at (identify) {\rotatebox{90}{Identification}};
+
+\draw[arrow]{}(scopus) -- (tot_id);
+\draw[arrow]{}(wos) -- (tot_id);
+\draw[arrow]{}(tot_id) -- (ex_doubles);
+
+% Abstract screening
+\node (tot_abstract) [startstop, below = 1.5cm of tot_id, align = left] {Abstracts screened\\ n = 3965};
+\node (ex_abstract) [startstop, align = left, anchor = west] at (ex_doubles.west |- tot_abstract) {Abstracts excluded\\ n = 2822};
+\node(incl_abstract) [startstop, below = 1.5 cm of tot_abstract, align = left] {Abstracts included \\ n = 1143};
+
+
+\coordinate (abstract_top) at ([yshift=0.5cm]id_top |- tot_abstract.north);
+\coordinate (abstract_bottom) at ([yshift=-0.5cm]id_top |- incl_abstract.south);
+
+\node (abstract) [titlebox, fit={(abstract_top) (abstract_bottom)}, inner sep=0pt] {};
+\node at (abstract) {\rotatebox{90}{Screening}};
+
+\draw[arrow]{}(tot_id) -- (tot_abstract);
+\draw[arrow]{}(tot_abstract) -- (ex_abstract);
+\draw[arrow]{}(tot_abstract) -- (incl_abstract);
+
+% Full text screening
+\node (random) [startstop, below = 1.5cm of incl_abstract, align = left] {Full texts sought for retrieval\\ n = 610};
+\node (ex_noaccess) [startstop, align = left, anchor = west] at (ex_doubles.west |- random) {Full texts not retrieved\\ n = 7};
+\node (found) [startstop, below = 1.5cm of random, align = left] {Full texts assessed for eligibility\\ n = 603};
+\node (ex_criteria) [startstop, align = left, anchor = west] at (ex_doubles.west |- found) {Full texts excluded\\ n = 89};
+
+\draw[arrow]{}(incl_abstract) -- (random);
+\draw[arrow]{}(random) -- (ex_noaccess);
+\draw[arrow]{}(random) -- (found);
+\draw[arrow]{}(found) -- (ex_criteria);
+
+\coordinate (full_top) at ([yshift=0.5cm]id_top |- random.north);
+\coordinate (full_bottom) at ([yshift=-0.5cm]id_top |- found.south);
+
+\node (full) [titlebox, fit={(full_top) (full_bottom)}, inner sep=0pt] {};
+\node at (full) {\rotatebox{90}{Eligibility}};
+
+% Included
+\node (articles) [startstop, below = 1.5cm of found, align = left] {Studies included in review\\ n = 514};
+\draw[arrow]{}(found) -- (articles);
+
+\coordinate (included_top) at ([yshift=0.5cm]id_top |- articles.north);
+\coordinate (included_bottom) at ([yshift=-3cm]id_top |- articles.south);
+
+\node (included) [titlebox, fit={(included_top) (included_bottom)}, inner sep=0pt] {};
+\node at (included) {\rotatebox{90}{Included}};
+
+\end{tikzpicture}
+    \caption{Flow diagram of the screening process}
+    \label{fig:flow_diagram}
+\end{figure}
+
+\subsection{Data extraction}
+\label{sec:extraction}
+General information was extracted from all eligible articles, independent of which inclusion criteria were fulfilled (fields 1–9 in Box~\ref{Extraction_fields}). ``Origin territory'' (field 9 in Box~\ref{Extraction_fields}) refers to the territory where hunting data were collected, not where the article was published or where collaborators lived. For each inclusion criterion that was fulfilled, further information was extracted from the article in question. If criterion A (Data collection) was fulfilled, information regarding the data collection was extracted. If an article fulfilled criterion B (Hunting bag estimation), information on the model used for estimation was extracted. If criterion C (Usage of hunting bag data) was fulfilled, information regarding how the data were used was extracted. For a full overview of the information extracted, see Box~\ref{Extraction_fields}. From the extracted information, we derived the variables described below.
+
+\subsubsection{Main purpose and topic}
+\label{sec:purpose}
+Each article was classified into one of 11 categories describing the main purpose or topic of an article. The categories were “Population parameters”, “Species distribution”, “Social studies”, “Population dynamics”, “Estimate harvest”, “Infectious disease”, “Validity of hunting data”, “Effects of harvest”, “Effects on harvest”, “Harvest composition”, and “Environmental studies”. The categories are described in Appendix A. If an article did not fit into any of these categories, it was classified as “Other”. We aimed to assign only one category per article. However, eight articles had more than one main purpose or topic and were therefore assigned multiple categories. The categories “Estimate harvest”, “Validity of hunting data”, “Effects of harvest”, “Effects on harvest", and “Harvest composition” were considered directly related to hunting management. The other categories were considered to go beyond hunting management, for example using hunting bag data to improve estimates of survival in different age classes, or to estimate the geographic distribution of a species.  Articles classified as “Other” were not classified as either directly or not directly related to hunting management.
+
+\subsubsection{Number of species}
+\label{sec:species}
+The number of species studied in each article was recorded (field 7 in Box~\ref{Extraction_fields}). However, some articles did not give an exact number but only a species group (e.g. waterfowl) or “many”. These articles were counted as studying more than one species but were left out of the calculation oft the mean number of species.
+
+\subsubsection{Dataset temporal extent}
+\label{sec:length}
+Each article was assigned an average temporal extent, $D$. For most articles, $D$ was the number of years the dataset spanned, but when studies used multiple data sources, the average temporal extent of the datasets was used. If the study had less than six months of data, $D$ was set to 0.5.
+
+\subsubsection{Study scope and model complexity}
+\label{sec:scope_complexity}
+We defined the scope of an article as the number of inclusion criteria it fulfilled (criteria A–C, values 1–3). For the articles that fulfilled criterion B, we defined model complexity as the number of analytical components within the model reported in the article (an integer score from 0 to 8, based on fields 21-28 in Box~\ref{Extraction_fields}). The scores are simple counts: they give every criterion or component the same weight and do not capture how well each was carried out. They are therefore suited to comparing groups of articles, but not to assessing the quality of individual articles.
+
+\subsection{Territory data}
+\label{sec:territory_data}
+In this article, the term ``territory'' generally refers to a country, with the exceptions listed in Appendix A. Territory names and spatial data were obtained from Natural Earth at the 1:50 million scale \citep{rnaturalearth}.
+
+GDP per capita (PPP, constant international \$) was retrieved from \citet{WDI_GDP}. Article-level models used GDP per capita for the article’s publication year, and the territory-level model used values for 2024. GDP per capita is available from 1990 onward, so the 21 articles (4\%) published before 1990 were given the 1990 value. Where a value was missing for a year, the closest earlier year was used. Income level was the World Bank's historical income classification of the territory in the article's publication year, which is based on gross national income per capita \citep{world_bank_oghist}. This classification starts in 1987, so articles published before a territory's first classification were given that first classification.
+
+The biodiversity score was the National Biodiversity Index. The index ranks territories by their biodiversity, based on estimates of richness and endemism in four classes of terrestrial vertebrates and vascular plants, and is adjusted for country size \citep{convention_on_biological_diversity_global_2007}.  Three territories are not listed in the index table under their own name. Greenland, which anchors the lower end of the index, was given its anchor value of 0. Luxembourg, which is below the index’s minimum size of 5,000 km$^{2}$, was given the mean score of Belgium, France, and Germany. Serbia was given the score of former Yugoslavia.
+
+To account for differences in overall research output between territories in the number of articles model (Section~\ref{sec:model_articles}), we counted the wildlife papers per territory in Scopus, $W_T$, on 21 October 2026, using the Scopus Search API. The query searched titles, abstracts, and keywords for animal terms covering the taxa of this review (e.g. wildlife, mammal*, bird*, reptile*, seal*) together with the territory's name, limited to English-language journal articles in Agricultural and Biological Sciences, Environmental Science, and Veterinary published before 2026 (full query in Appendix A). For 13 large countries where papers often name only a state or province, these names were added to the search. Turkey, Georgia, Guinea, and Niger were left out of this model, because their names also match other terms (e.g. wild turkey, the US state of Georgia, guinea fowl, and the Niger River), which inflated their counts.
+
+\subsection{Descriptive analyses}
+\label{sec:descriptive}
+For the main purpose and topic, we counted the number of articles in each category. The shares of categories directly related and not directly related to hunting management, were calculated over all category assignments, so an article with two categories was counted twice. For the number of species, we report the share of articles that studied a single species and the mean and maximum number of species.
+
+A map was created to give a spatial overview of the number of articles using hunting data from each territory. An article with data from several territories was counted in each of them.
+
+\subsection{Statistical models}
+\label{sec:models}
+We created five Bayesian generalized linear (mixed) models following two different formats depending on the level of observation, using $\text{Link}(\cdot)$ to define the link function relating the linear predictor to the expectation of the response. When the level of observation was a single article $i$, the model structure followed
+\begin{equation}
+\label{glm-eq-1}
+  \text{Link}(p_i)
+    = \alpha + \beta_1 \text{G}_i + \beta_2\text{B}_i + \beta_3 \text{Y}_i
+      + \bar{u}_i,
+\end{equation}
+where $\alpha$ is the intercept, $\beta_1$, $\beta_2$, and $\beta_3$ are the population-level coefficients for GDP, $G_i$, biodiversity, $B_i$, and publication year, $Y_i$, and $\bar{u}_i = \frac{1}{m_i}\sum_{j=1}^{m_i} u_{c_{ij}}$ is the average of the territory random effects for the $m_i$ territories associated with article $i$. Most studies were performed in a single territory, but some spanned several. In these cases, the unweighted average of the predictors over the article’s territories was used, provided that all of them had a value. The second format was used when a data point was a territory, $T$. In this format, year and territory effects were not included,
+\begin{equation}
+\label{glm-eq-2}
+    \text{Link}(p_T)
+    = \alpha + \beta_1 \text{G}_T + \beta_2\text{B}_T.
+\end{equation}
+The model of income level over time followed neither format: because income level is itself based on national income per capita, it included only publication year as a predictor (Section~\ref{sec:model_income}).
+
+All predictors were z-standardized before estimation to ease comparisons of potential effects and prior assignment, except publication year in the temporal extent model (Section~\ref{sec:model_length}). Pareto-$\hat{k}$ values from Pareto smoothed importance sampling leave-one-out cross-validation (PSIS-LOO-CV; \citealp{loo_art}) were used to identify influential observations, and posterior predictive p-values to check how well each model fit the observed data. PSIS-LOO-CV was not used to select predictors. All predictors were retained in every model, and the coefficients of these full models are reported throughout. Collinearity among predictors was assessed with variance inflation factors (VIF), calculated both from the standardized predictors and from the posterior correlations between the coefficients. Collinearity was weak in all models (VIFs below 1.3 from the predictors and below 2.1 from the posterior, see Appendix A), so each coefficient was interpreted directly: a 90\% credible interval (CI) that excluded zero was taken as support for an effect, and one that overlapped zero as no support. The specifics of each model and any deviations from the above are presented under each model section (Sections~\ref{sec:model_articles}--\ref{sec:model_income}). For estimated coefficients, we report the posterior mean and 90\% credible interval.
+
+All statistical analyses and data processing were performed in R version 4.5.2 \citep{R_language} and tidyverse \citep{tidyverse}. Posterior distributions were sampled with Hamiltonian Monte Carlo (HMC), using the No-U-Turn sampler in Stan \citep{Stan} and CmdStanR \citep{cmdstanr}. Several models used code generated by brms \citep{brms} as a starting point. During sampling, four chains of 4000 iterations (2000 warm-up, 2000 sampling) were used unless otherwise specified. Convergence was assessed via visual inspection of trace plots and the Gelman–Rubin diagnostic $\hat{R}< 1.1$. To check how sensitive the results were to the priors, we refitted the models with narrower and wider priors on the coefficients (Appendix A). Figures and maps were made with ggplot2 \citep{ggplot} and sf \citep{sf_r_pack_1,sf_r_pack_2}.
+
+\subsubsection{Number of articles}
+\label{sec:model_articles}
+To account for differences in overall research output between territories, the number of articles per territory was modelled as a proportion of the number of wildlife papers from the territory, $W_T$ (Section~\ref{sec:territory_data}). We assumed that the number of articles published per territory, $N_T$, followed a beta-binomial distribution with a logit link and Equation~\ref{glm-eq-2} to describe $p_T$: $N_T \sim \text{BetaBin}(W_T, p_T\phi, (1-p_T)\phi)$. The expected number of articles per wildlife paper for territory $T$ is $p_T$, and $\phi$ is the precision parameter. Smaller values of $\phi$ allow more dispersion than the binomial distribution. Using a subsample of articles required no adjustment. The subsample scales $p_T$ by the same fraction in every territory, so it affects only the intercept and not $\beta_1$ and $\beta_2$, the coefficients of interest. Model testing showed that a plain binomial distribution did not fit the data because they were overdispersed (Appendix A). The prior distributions for the parameters were $\alpha \sim \text{Normal}(0, 3)$, $\beta_1 \sim \text{Normal}(0, 3)$, $\beta_2 \sim \text{Normal}(0, 3)$, and $\phi \sim \text{Exponential}(0.01)$. The prior on $\phi$ needs a large mean (100 for $\text{Exponential}(0.01)$) to allow for values of $p_T$ close to 0 and moderate dispersion. Prior predictive sampling was used to select priors within a plausible outcome space. As sensitivity checks, we refitted the model with GDP per capita for 2005 and with its geometric mean over 1990--2024, and with Turkey, Georgia, Guinea, and Niger included.
+
+\subsubsection{Dataset temporal extent}
+\label{sec:model_length}
+The log of temporal extent (Section~\ref{sec:length}) was modelled with a normal distribution with an identity link function and Equation~\ref{glm-eq-1}: $\log(D) \sim \text{Normal}(p, s)$, where $p$ is the mean and $s$ is the standard deviation. Publication year entered the model as the number of years since the earliest publication year in the sample, so $\beta_3$ is the change in log(D) per year. The prior distributions for the parameters were $\alpha \sim \text{Normal}(0, 3)$, $\beta_1 \sim \text{Normal}(0, 3)$, $\beta_2 \sim \text{Normal}(0, 3)$, $\beta_3 \sim \text{Normal}(0, 3),$ and $ s \sim \text{Exponential}(1)$. The territory effects followed a non-centred parameterization, $u_t = \sigma_{\text{T}} \, z_T$ where $\sigma_{\text{T}} \sim \text{exponential}(1)$ and $z_T \sim \text{Normal}(0,1)$. Prior predictive sampling was used to select priors within a plausible outcome space. To avoid divergent transitions, the target acceptance rate (adapt\_delta) was set to 0.99.
+
+\subsubsection{Study scope}
+\label{sec:model_scope}
+Study scope (Section~\ref{sec:scope_complexity}) was modelled as an ordinal response using a Bayesian cumulative-logit (proportional-odds) regression on per-article data points, with the linear predictor of Equation~\ref{glm-eq-1}. In this model the intercept $\alpha$ is replaced by two cutpoints, $\alpha_1$ and $\alpha_2$, separating the three scope categories. The priors were $\beta \sim \text{Normal}(0, 1)$ and $\alpha_k \sim \text{Student-t}(3, 0, 2.5)$. The territory effects followed a non-centred parameterization, $u_T = \sigma_{\text{T}} \, z_T$, where $\sigma_{\text{T}} \sim \text{half-Student-}t(3, 0, 2.5)$ and $z_T \sim \text{Normal}(0,1)$. To avoid divergent transitions, the target acceptance rate (adapt\_delta) was set to 0.95.
+
+\subsubsection{Model complexity}
+\label{sec:model_complexity}
+Model complexity (Section~\ref{sec:scope_complexity}) was modelled using a Bayesian beta-binomial regression with a logit link on per-article data points: the complexity score $k_i \sim \text{BetaBinomial}(8,\, \mu_i\phi,\, (1-\mu_i)\phi)$, with $\text{logit}(\mu_i)$ given by Equation~\ref{glm-eq-1}. Here $\mu_i$ is the expected proportion of the eight components present in article $i$, and $\phi$ is a precision parameter. Smaller values of $\phi$ allow more overdispersion than a binomial distribution. The priors were $\beta \sim \text{Normal}(0, 1)$, $\alpha \sim \text{Normal}(0, 1.5)$, and $\phi \sim \text{Gamma}(2, 0.1)$. The territory effects followed a non-centred parameterization, $u_T = \sigma_{\text{T}} \, z_T$, where $\sigma_{\text{T}} \sim \text{half-Normal}(0, 1)$ and $z_T \sim \text{Normal}(0,1)$. To avoid divergent transitions, the target acceptance rate (adapt\_delta) was set to 0.99.
+
+\subsubsection{Income level of studied territories over time}
+\label{sec:model_income}
+The income levels of studied territories were treated as a binary indicator: 1 if the article covered at least one non-high-income territory (Low, Lower-middle, or Upper-middle income) in its publication year, and 0 if all territories were classified as High income. The four-level ordinal income variable was collapsed in this way because high-income territories accounted for 84\% of the sample, leaving few articles in each of the three non-high-income categories. The indicator was modelled with a Bayesian logistic regression with publication year as the only predictor. The priors were $\beta \sim \text{Normal}(0, 1)$ and $\alpha \sim \text{Normal}(0, 1.5)$.
+
+\section{Results}
+
+\subsection{Sample sizes and data availability}
+Not all articles contained information on all variables. Of the 514 articles included in this review, we were unable to extract territory information for eleven: seven had no location recorded and four reported only a supranational region (``Europe''). One article lacked GDP because GDP data were missing for its territory (Venezuela). One article had GDP but no biodiversity score for one of its territories. Some articles only listed broad species groups, such as waterfowl or small game, rather than the exact species studied. Others did not report how many years their datasets covered. The number of observations entering each analysis or model depended on whether all data were provided and which predictors were required (Table~\ref{tab:sample_sizes}).
+
+\begin{table}[t]
+  \centering
+  \caption{Number of observations included in each analysis.}
+  \label{tab:sample_sizes}
+  \begin{tabular}{lrl}
+    \hline
+    Analysis & $N$ & Requirement \\
+    \hline
+    Main purpose and topic    & 514 & category \\
+    Number of species studied & 503 & number of species or species group \\
+    Spatial overview          & 503 & territory \\
+    Number of articles (per territory)       & 152 & territory + GDP + biodiversity + wildlife papers\\
+    Dataset temporal extent        & 481 & territory + GDP + biodiversity + temporal extent\\
+    Study scope               & 501 & territory + GDP + biodiversity \\
+    Model complexity          & 159 & criterion B + territory + GDP + biodiversity \\
+    Income level over time    & 503 & territory + income classification \\
+    \hline
+  \end{tabular}
+\end{table}
+
+
+
+\subsection{Main purpose and topic}
+
+Articles spanned a wide range of purposes and topics. The most common category was ``Effects of harvest'' (n = 133). Of all category assignments, 51\% were directly related to hunting management, 45\% were not directly related, and 4\% were ``Other'' (Figure~\ref{fig:category}).
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures_and_tables_restructure/figure_2_domains_bar.pdf}
+    \caption{TNumber of articles assigned to each category (main purpose or topic). Categories directly related to hunting management are shown in light green, categories not directly related in dark green, and “Other” in grey. The number above each bar is the number of articles assigned to that category.}
+    \label{fig:category}
+\end{figure}
+
+\subsection{Number of species studied}
+
+Of the 503 articles with species information, 66\% studied a single species. Among the 489 articles that gave an exact number, the median was one species, the mean 4.76, and the maximum 140 (Table~\ref{table:species-table}).
+
+\begin{table}[t]
+  \centering
+  \caption{Number of species studied per article.}
+  \label{table:species-table}
+  \begin{tabular}{lr}
+    \hline
+    Number of species & Number of articles \\
+    \hline
+    1 & 334 \\
+    2 & 47 \\
+    3 & 19 \\
+    4 & 15 \\
+    5 & 6 \\
+    6--10 & 18 \\
+    11--15 & 8 \\
+    16--20 & 9 \\
+    $>20$ & 33 \\
+    Species group, number not given & 14 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Spatial overview}
+The 503 articles with a known study territory covered 83 territories (Figure~\ref{fig:map_num_articles}). Most articles studied territories in Europe (227) or North America (214). The United States alone had 170 articles, followed by Canada (56), Norway (32), Spain (31), and Sweden (30). Fewer articles studied territories in Africa (27), South America (26), Asia (9), and Oceania (8).
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures_and_tables_restructure/figure_3_heat_map_number_of_articles.pdf}
+    \caption{Geographic distribution of the number of articles per territory. Darker colours correspond to more articles  (logarithmic colour scale). The striped areas represent territories without articles. Map lines approximate study areas and do not necessarily depict accepted national boundaries.}
+    \label{fig:map_num_articles}
+\end{figure}
+
+\subsection{Number of articles}
+GDP per capita was positively associated with the number of articles using hunting data relative to the number of wildlife papers from a territory (Figure~\ref{fig:num_art}). The coefficient for GDP per capita was estimated at $\hat{\beta}_1 = 0.38$ [0.23, 0.53], with an odds ratio of 1.46 [1.25, 1.71], meaning 46\% higher odds per standard deviation of GDP per capita. The coefficient for biodiversity score was estimated at $\hat{\beta}_2 = -0.05$ [-0.21, 0.11], with an odds ratio of 0.95 [0.81, 1.12], so biodiversity showed no credible association with this proportion. The odds ratio for GDP per capita was similar with GDP per capita for 2005 or averaged over 1990--2024, and with Turkey, Georgia, Guinea, and Niger included (1.47--1.49, Appendix A).
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.4\textwidth}
+        \includegraphics[width=\textwidth]{figures_and_tables_restructure/figure_4_a_gdp_number_of_articles_beta_bin.pdf}
+        \caption{GDP per capita}
+        \label{fig:num_art_gdp}
+    \end{subfigure}
+    ~
+    \begin{subfigure}[b]{0.4\textwidth}
+        \includegraphics[width=\textwidth]{figures_and_tables_restructure/figure_4_b_nbi_number_of_articles_beta_bin.pdf}
+        \caption{Biodiversity score}
+        \label{fig:num_art_nbi}
+    \end{subfigure}
+    \caption{The predicted number of articles per 1,000 wildlife papers as a function of (a) GDP per capita and (b) biodiversity score. Note the different y-axis scales. The other predictor is held constant at the mean. The line shows the estimated mean and the band the 90\% credible interval of the mean. The tick marks along the x-axis show the observed values. }
+    \label{fig:num_art}
+\end{figure}
+
+
+
+\subsection{Dataset temporal extent}
+Temporal extent was positively associated with GDP per capita and negatively associated with biodiversity score (Figure~\ref{fig:length_data}). A one-standard-deviation increase in GDP per capita was associated with a 19\% longer temporal extent (1.19-fold; $\hat{\beta}_1 = 0.18$ [0.04, 0.30]). A one-standard-deviation increase in biodiversity score was associated with a 23\% shorter temporal extent (0.77-fold; $\hat{\beta}_2 = -0.26$ [$-0.40$, $-0.13$]). Publication year showed no credible association with temporal extent ($\hat{\beta}_3 = 0.004$ [$-0.005$, 0.013]). The between-territory standard deviation was estimated at $\hat{\sigma}_{\text{T}} = 0.18$ [0.01, 0.40], indicating limited heterogeneity among territories beyond what the predictors explain.
+
+\begin{figure}
+    \centering
+     \begin{subfigure}[b]{0.4\textwidth}
+        \includegraphics[width=\textwidth]{figures_and_tables_restructure/figure_5_a_length_of_data_set_gdp.pdf}
+        \caption{GDP}
+        \label{fig:gdp_length_data}
+    \end{subfigure}
+     ~
+     \begin{subfigure}[b]{0.4\textwidth}
+         \includegraphics[width=\textwidth]{figures_and_tables_restructure/figure_5_b_length_of_data_set_nbi.pdf}
+        \caption{Biodiversity}
+         \label{fig:nbi_length_data}
+     \end{subfigure}
+    \caption{The predicted temporal extent in years as a function of (a) GDP per capita and (b) biodiversity score. Note the different y-axis scales. The other predictor is held constant at the mean. The line shows the estimated mean and the band the 90\% pointwise credible interval of the mean. The tick marks along the x-axis show the observed values. }
+    \label{fig:length_data}
+\end{figure}
+
+\subsection{Study scope}
+Study scope was positively associated with biodiversity score. The coefficient for biodiversity score was estimated at $\hat{\beta}_2 = 0.56$ [0.23, 0.91], indicating that studies from more biodiverse territories tended to fulfil more of the three inclusion criteria. Each standard deviation increase in biodiversity score was associated with an odds ratio of 1.79 [1.26, 2.48], or 79\% higher odds of an article being in a higher scope category. GDP per capita showed no credible association with scope ($\hat{\beta}_1 = -0.07$ [$-0.34$, 0.23]), and publication year was negatively associated with scope ($\hat{\beta}_3 = -0.20$ [$-0.38$, $-0.04$]; odds ratio 0.82 [0.68, 0.96], or 18\% lower odds per standard deviation of publication year). The between-territory standard deviation was estimated at $\hat{\sigma}_{\text{T}} = 0.59$ [0.21, 1.01], indicating moderate heterogeneity among territories beyond what the predictors explain. The predicted probabilities for each scope category as a function of biodiversity are shown in Figure~\ref{fig:scope_bio}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures_and_tables_restructure/figure_6_scope_bio_article.pdf}
+    \caption{Predicted probability that an article meets one, two, or all three inclusion criteria (study scope: data collection, hunting bag estimation, and usage of hunting bag data), as a function of the biodiversity score of the study territory. GDP per capita and publication year are held at their sample means. Lines show posterior means and bands the 90\% credible intervals. The tick marks along the x-axis show the observed values.}
+    \label{fig:scope_bio}
+\end{figure}
+
+\subsection{Model complexity}
+\label{sec:results_complexity}
+
+Model complexity was positively associated with GDP per capita. The coefficient for GDP per capita was estimated at $\hat{\beta}_1 = 0.30$ [0.08, 0.54], with an odds ratio of 1.37 [1.09, 1.72], meaning 37\% higher odds of each of the eight components being present per standard deviation of GDP per capita. Publication year was also positively associated with complexity, although the lower bound of the credible interval was close to zero ($\hat{\beta}_3 = 0.19$ [0.01, 0.38]; odds ratio 1.22 [1.01, 1.46]). For a territory with average GDP per capita and biodiversity score, the expected complexity score rose from 1.8 [1.4, 2.2] in 2000 to 2.3 [1.9, 2.7] in 2025. Biodiversity score showed no credible association with complexity ($\hat{\beta}_2 = -0.03$ [$-0.25$, 0.20]). The precision parameter was estimated at $\hat{\phi} = 6.5$ [4.3, 9.5], indicating modest overdispersion relative to a binomial distribution. The between-territory standard deviation was estimated at $\hat{\sigma}_{\text{T}} = 0.27$ [0.03, 0.59], indicating limited heterogeneity among territories beyond what the predictors explain. Posterior predictive checks showed close agreement between observed and replicated complexity scores. The predicted complexity score as a function of GDP per capita is shown in Figure~\ref{fig:complexity_gdp}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{figures_and_tables_restructure/figure_7_article_complexity_gdp.pdf}
+  \caption{Predicted complexity score (0--8) as a function of GDP per capita, with biodiversity score and publication year held at their sample means. The complexity score is the number of the eight statistical components in Box 1 (fields 21--28) present in an article. GDP per capita is in units of 10,000 international dollars (PPP). The line shows the posterior mean and the band the 90\% credible interval. The tick marks along the x-axis show the observed values.}
+  \label{fig:complexity_gdp}
+\end{figure}
+
+\subsection{Income level of studied territories over time}
+We did not detect a credible temporal trend in the representation of non-high-income territories, although the estimate pointed towards a decrease. The coefficient for publication year was estimated at $\hat{\beta} = -0.18$ [$-0.36$, 0.00], with an odds ratio of 0.84 [0.70, 1.00] per standard deviation of publication year (about 11.5 years), or 16\% lower odds of an article covering a non-high-income territory. The posterior probability that the coefficient was negative was 0.95.
+
+\subsection{Model diagnostics}
+Visual inspection of trace plots and $\hat R$ statistics indicated no convergence problems. Across all models and parameters, all $\hat R$ values were below 1.01. The smallest bulk effective sample size was 1486, for the between-territory standard deviation in the study scope model. All Pareto-$\hat{k}$ values were below 0.5, so no single observation was highly influential. Posterior predictive p-values were acceptable, and the results were not sensitive to the choice of prior distributions. Detailed results of all diagnostic checks are given in Appendix A.
+
+\section{Discussion and Conclusions}
+
+This review examined 514 articles published between 1947 and 2025 that used hunter-gathered data, assessing their purpose, methods, and geographic distribution. Our results indicate that this data source is versatile but unevenly distributed across the globe, and we did not detect a credible change in this imbalance over time. To our knowledge, this is the first review that maps research using hunting data globally. The closest previous overview covers hunter-based monitoring in Europe \citep{cretois_hunters_2020}.
+
+\subsection{The versatility and value of hunting data}
+
+One of the clearest findings of this review is the breadth of purposes that hunting data serve. About half of the articles in our sample used hunting data for purposes directly related to hunting management, such as estimating harvest or studying the effects of harvest on wildlife populations. The other half used hunting data for questions that extend well beyond hunting itself, such as estimating population parameters, tracking infectious disease, assessing species distributions, and studying social dimensions of human--wildlife interactions. This diversity shows that hunting data are used not only for managing hunting but also more widely in ecological and social research. This agrees with \citet{cretois_hunters_2020}, who reviewed hunters' contribution to biodiversity monitoring in Europe and found that hunting data can be used to infer populations' genetic composition, size, and traits, as well as the larger community composition. In many regions, harvest statistics represent the only long-term ecological dataset available \citep{apollonio_european_2010}, making them valuable for answering questions that would otherwise require separate monitoring programmes.
+
+Two thirds of the articles (66\%) studied a single species, so hunting data were mostly used for single-species rather than multi-species analyses. Generally, gathering data for large multi-species surveys is more difficult and expensive than for single-species studies. However, hunting data often encompass many species \citep{cretois_hunters_2020} and are a comparatively cheap source of information \citep{mansson_survey_2011}. We therefore suggest that hunting data could be well suited for multi-species analyses, a use that was uncommon in our sample.
+
+Among articles that estimated hunting bags, statistical models included more analytical components over time, but the trend was small: about 15\% higher odds of each component being present per decade, or about half a component more over 25 years (Section~\ref{sec:results_complexity}). This may partly reflect advances in computational statistics and the increasing accessibility of probabilistic programming tools. It may also reflect efforts to extract as much information as possible from hunting data.
+
+
+\subsection{The global divide in hunting data research}
+Several of our results point to the same pattern, in which the geography of hunting data research follows differences in national economic capacity (GDP per capita, PPP). Territories with higher GDP produced a higher proportion of wildlife articles using hunting data, had longer datasets, and employed more complex statistical models for hunting bag estimation. These results support our \textit{a priori} hypotheses that higher GDP would be associated with more articles, longer datasets, and more complex statistical models. Of the two competing hypotheses for the share of wildlife research that uses hunting data, the results are consistent with the infrastructure hypothesis rather than the cost hypothesis, because the share was higher, not lower, in territories with higher GDP. Our last hypothesis, that articles from lower-GDP territories would have a larger scope because they lack the institutional support to split data collection, estimation, and application across publications, was not supported. GDP per capita showed no credible association with scope, whereas articles from more biodiverse territories tended to fulfil more of the inclusion criteria.
+
+The positive association between biodiversity and study scope, combined with the finding that datasets were shorter in more biodiverse territories, could reflect a scarcity of hunting data in these territories. Another possible explanation for the larger scope is that where few studies have been done, basic questions remain open. A single study can then both collect data and answer an applied question, and simpler methods may suffice. This could contribute both to the larger scope in more biodiverse territories and to the lower complexity in lower-GDP territories. Studies in biodiverse territories may also more often concern subsistence hunting or bushmeat, where data are collected as part of the study design.
+
+The association with GDP per capita matches what has been found for biodiversity information more generally. Biodiversity records are more abundant in countries with high GDP per capita \citep{amano_four_2013}, and gaps in species occurrence data are mainly explained by distance to researchers, locally available research funding, and participation in data-sharing networks \citep{meyer_global_2015}. The picture for biodiversity is less simple. \citet{wilson_conservation_2016} found comparatively less conservation research in the world's most biodiverse countries, but no correlation between GDP per capita and the number of publications, and they did not analyse the two together. In our data, more biodiverse territories tended to have lower GDP per capita, and with both in the model, only GDP per capita was credibly associated with the proportion of wildlife articles using hunting data. Because the two are correlated, we read this as a joint pattern. The share of research using hunting data was lower in territories with lower GDP per capita, which are often also the more biodiverse ones.
+
+The geographic imbalance in the number of research articles showed no sign of narrowing. High-income territories accounted for 84\% of all articles, and we found no credible trend towards greater representation of non-high-income territories over time. This share may reflect a pattern that holds for ecological research in general. However, the proportion of wildlife articles using hunting data was also lower in territories with lower GDP per capita, so the imbalance is not only a reflection of overall research output. Model complexity was higher in higher-GDP territories and increased slightly over time, but we found no corresponding increase in the geographic reach of the research.
+
+\subsection{The role of hunters and local communities}
+
+Because hunting data are citizen-generated, their collection requires hunters to record what, where, and when they harvest. This makes hunting data a natural avenue for engaging local communities in conservation monitoring, an approach that has been shown to facilitate faster and more locally appropriate management decisions \citep{danielsen_environmental_2010}. Community involvement in data collection can also increase participants' knowledge of wildlife ecology \citep{evans_neighborhood_2005}.
+
+Our results show that hunting data already serve many purposes beyond hunting management, from research on infectious disease and species distributions to social studies. At the same time, fewer articles came from lower-GDP territories, and articles from more biodiverse territories more often combined several roles within a single study, such as collecting and analysing the data, as might be expected where few data already exist. Taken together, the patterns we found are consistent with a gap in the structures needed to systematically collect and analyse hunting data, rather than in the potential of the data themselves.
+
+\subsection{Limitations}
+Several limitations should be considered when interpreting our results. First, because of logistical constraints, we assessed a random sample of 610 of the 1,143 records that passed title and abstract screening, rather than all of them (Section~\ref{sec:screening}). Because the sample was random, shares and associations are not expected to be biased, but absolute numbers, such as the number of articles per territory, are about half of what the full set would give. 
+
+We used the National Biodiversity Index as the territory biodiversity score. It gives one value per territory that does not change over time, whereas a study may cover only part of a territory, and large territories span very different ecosystems. The associations with biodiversity should therefore be read as broad, territory-level patterns.
+
+Lastly, we restricted the review to articles published in English, which could underestimate research output from, for example, francophone Africa, Latin America, and parts of Asia. This may affect the number of articles found for a territory, so the geographic imbalance in the number of articles could be less pronounced than it appears. However, fewer than 10\% of records were excluded because of language before de-duplication, and the most common other languages were Portuguese, German, and Chinese. Language is also itself a known barrier to the international visibility of research \citep{amano_four_2013}. The proportion of wildlife articles using hunting data is less affected, because the wildlife papers it is compared with were also limited to English-language journals (Section~\ref{sec:territory_data}). The other models compare articles within our sample, so they are affected only if non-English articles differ systematically in temporal extent, scope, or complexity.
+
+\subsection{Conclusions}
+Hunting data are a versatile resource for wildlife research. They serve purposes well beyond hunting management, and the statistical models used to analyse them have become slightly more complex over time. However, the geographic distribution of research using hunting data follows differences in national economic capacity. In territories with lower GDP per capita, a smaller share of wildlife research used hunting data, and studies from more biodiverse territories had shorter datasets and more often combined data collection and analysis in a single study. We found no sign that this imbalance has narrowed over the decades covered by our review. These patterns are consistent with a gap in the infrastructure needed to collect and analyse hunting data, rather than in the potential of the data themselves.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Izabel Eriksson:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing - original draft, Visualization. \textbf{Doortje Theunissen:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing - original draft, Visualization. 
+\textbf{Göran Bergqvist:} Conceptualization, Funding acquisition, Writing - Review \& Editing, Supervision.
+\textbf{Tom Lindström:} Conceptualization, Funding acquisition, Writing - Review \& Editing, Supervision.
+
+\section*{Funding}
+This work was in part supported by funding from the Swedish Environmental Protection Agency [grant number 2023-00008].
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+During the preparation of this work, some of the authors used Claude Opus to aid in programming and for the purpose of language editing and academic English polishing to improve the readability and conciseness of the manuscript. After using this service, the authors thoroughly reviewed, edited, and verified all text and code, and take full responsibility for the scientific integrity, logic, and ultimate data accuracy of the publication.
+
+\section*{Acknowledgements}
+We would like to thank our colleagues at the Linköping University biology division for the insights they gave us when discussing our research.
+
+\section*{Data availability}
+The data and code are available at https://github.com/snojbel/scoping-review-hunting-data/
+
+\bibliography{References}
+
+\end{document}
