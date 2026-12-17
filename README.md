@@ -20,12 +20,13 @@ The repository includes:
 │   └── 02_clean/                # Processed/cleaned datasets to be used in analyses.
 ├── 02_analysis/                 # Scripts and results
 │   ├── 01_scripts/              # R and Stan scripts
-│   │   ├── 01_stan_models/
-│   │   └── 02_analysis/
-│   └── 03_figures/              
-├── 03_manuscript/               # Manuscript text and final figures
-│   ├── 01_text/ 
-│   └── 01_final_figures/
+│   │   ├── 01_data_processing/
+│   │   ├── 02_stan_models/
+│   │   └── 03_analysis/
+│   ├── 02_results/
+│   ├── 03_figures/  
+│   └── 04_tables/              
+├── 03_manuscript/               # Manuscript text
 └── README.md
 ```
 
