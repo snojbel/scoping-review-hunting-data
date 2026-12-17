@@ -24,8 +24,7 @@ The repository includes:
 │   │   ├── 02_stan_models/
 │   │   └── 03_analysis/
 │   ├── 02_results/
-│   ├── 03_figures/  
-│   └── 04_tables/              
+│   └── 03_figures/              
 ├── 03_manuscript/               # Manuscript text
 └── README.md
 ```
